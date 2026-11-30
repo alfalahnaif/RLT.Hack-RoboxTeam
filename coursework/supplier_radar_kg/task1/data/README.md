@@ -6,6 +6,13 @@ The course pipeline reads canonical structured records from the existing Supplie
 
 Raw organizer files and database dumps must not be committed here.
 
-The selected OKPD2 subset will be frozen only after running the subset profiler.
+Gate 0 generates `subset_candidates.csv`, `subset_profile.json`, and
+`subset_profile.md` only after a successful read of the canonical PostgreSQL
+database. No actual historical statistics are available until that run; committed
+reports elsewhere in the repository are not a substitute. See the Task 1 README
+for execution, exact SQL locations, metric definitions, and focused checks.
+
+The profiler ranks candidates for manual review. It never freezes a category or
+writes `config/subset.yaml`; `subset.okpd2_prefix` remains null.
 
 Task 2 website data is intentionally excluded from this directory.
