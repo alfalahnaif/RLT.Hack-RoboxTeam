@@ -261,7 +261,9 @@ def supplier_search(conn: Connection, req: SupplierSearchRequest, catalog: Curat
     timings["market_ms"] = (time.perf_counter() - t) * 1000
 
     visible = [r for r in recs if not req.region or regions.get(r.supplier_id) == req.region][:req.limit]
-    suppliers = [_supplier(r, regions.get(r.supplier_id), profiles.get(r.supplier_inn), records.get(r.supplier_inn), today)
+    stored_names = _stored_names(conn, [r.supplier_inn for r in visible])
+    suppliers = [_supplier(r, regions.get(r.supplier_id), profiles.get(r.supplier_inn), records.get(r.supplier_inn),
+                           stored_names.get(r.supplier_inn), today)
                  for r in visible]
     timings["total_ms"] = (time.perf_counter() - t0) * 1000
     search_id = encode_search_id(req)
@@ -291,11 +293,25 @@ def _pool_unavailable(code: str, source: str, err: str, e: Exception) -> PoolHea
                            pool_health=None, concentration=None, historical_alternatives=[])
 
 
+def _stored_names(conn: Connection, inns: list[str]) -> dict[str, str]:
+    """Read already verified legal names for just the visible search results."""
+    if not inns:
+        return {}
+    rows = conn.execute("""SELECT inn, legal_name FROM supplier_enrichment_profile
+                           WHERE inn = ANY(%s) AND legal_name IS NOT NULL AND btrim(legal_name) <> ''""", (inns,)).fetchall()
+    return dict(rows)
+
+
+def _supplier_name(stored: str | None, curated: str | None, contact: str | None) -> str | None:
+    return stored or curated or contact
+
+
 def _supplier(r, region: str | None, profile: ExternalCandidateResponse | None, record: CE.ContactRecord | None,
-              today: date) -> SupplierResult:
+              stored_name: str | None, today: date) -> SupplierResult:
     return SupplierResult(
         rank=r.rank, supplier_id=r.supplier_id, inn=r.supplier_inn, registration_region=region, score=r.score,
-        company_name=profile.company_name if profile else record.company_name if record else None,
+        company_name=_supplier_name(stored_name, profile.company_name if profile else None,
+                                    record.company_name if record else None),
         role=profile.market_role if profile else None,
         role_evidence_status=profile.verification_status if profile else "NO_EVIDENCE",
         reasons=[x for x in r.reasons if not x.startswith("semantically similar")],

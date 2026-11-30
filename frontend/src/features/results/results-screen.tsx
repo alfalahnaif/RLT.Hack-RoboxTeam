@@ -26,6 +26,7 @@ import { useSession } from "../shell/session-store";
 import { activeFilterCount, DEFAULT_FILTERS, FiltersForm } from "./filters-panel";
 import { MarketSummary } from "./market-summary";
 import { ResultCard } from "./result-card";
+import { ScoreCharts } from "./score-charts";
 
 const SCROLL_KEY = (id: string) => `sr.scroll.${id}`;
 
@@ -192,6 +193,7 @@ function ResultsView({ run }: { run: SearchResponse }) {
         {lowConfidence ? <Alert tone="warning" icon={<WarningTriangleIcon />} title={t("lowConfidence.title")} description={t("lowConfidence.text", { value: Math.round(UI_CONFIG.lowConfidence * 100) })} /> : null}
 
         {empty && !filterCount ? null : <MarketSummary run={run} />}
+        {empty ? null : <ScoreCharts scores={run.results.map((result) => result.match_score)} />}
         <IntentSummary run={run} />
 
         <div className={empty && !filterCount ? "flex flex-col" : "grid grid-cols-1 gap-5 lg:grid-cols-[280px_minmax(0,1fr)]"}>

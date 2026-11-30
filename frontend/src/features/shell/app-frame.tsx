@@ -25,7 +25,6 @@ export function AppFrame({ children }: { children: ReactNode }) {
 
 function Frame({ children }: { children: ReactNode }) {
   const t = useTranslations("shell");
-  const market = useTranslations("marketProduct");
   const { tray, lastRequestId } = useSession();
 
   const analysis: NavItem = { key: "analysis", label: t("nav.analysis"), icon: ClipboardListIcon, href: "/analysis" };
@@ -43,7 +42,8 @@ function Frame({ children }: { children: ReactNode }) {
     { key: "history", label: t("nav.history"), icon: HistoryIcon, href: "/history" },
   ];
   const nav = API_MODE === "live" ? [
-    { key: "search", label: market("textOption"), icon: SearchIcon, href: "/search" },
+    { key: "solutions", label: "Solutions", icon: SearchIcon, href: "/solutions" },
+    { key: "search", label: "Procurement", icon: SearchIcon, href: "/search" },
     analysis,
   ] : [analysis, ...mockNav];
 
@@ -54,7 +54,7 @@ function Frame({ children }: { children: ReactNode }) {
       </a>
       <TopBar
         items={nav}
-        homeHref="/search"
+        homeHref={API_MODE === "live" ? "/solutions" : "/search"}
         menuLabel={t("menu")}
         actions={
           <>

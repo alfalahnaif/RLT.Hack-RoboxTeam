@@ -154,10 +154,19 @@ For a UI-only preview without organizer data, run `NEXT_PUBLIC_API_MODE=mock npm
 ```bash
 curl http://localhost:8000/api/v1/health
 
+<<<<<<< Updated upstream
 curl -X POST http://localhost:8000/api/v1/supplier-search \
   -H 'Content-Type: application/json' \
   -d '{"query":"Принтеры","limit":5}'
 ```
+=======
+- `POST /api/v1/supplier-search` and `GET /api/v1/supplier-search/{search_id}/export?format=json|csv`
+- `GET /api/v1/suppliers/{inn}/profile` and `POST /api/v1/suppliers/{inn}/enrich`
+- `GET /api/v1/recommendations/{lot_id}` and `GET /api/v1/procurements/{lot_id}/analysis`
+- `GET /api/v1/market-intelligence/{okpd2}` and `GET /api/v1/health`
+- `POST /api/v1/solution-discovery` — live worldwide English Brave Search leads for technology needs; every hit is marked unverified. Requires `BRAVE_SEARCH_API_KEY` in the API service environment. Example body: `{"query":"AI document search for a small business","limit":10}`. See the [global technology mode](docs/product/TECH_SOLUTION_DISCOVERY_PROPOSAL.md).
+- `POST /api/v1/solution-search` — global technology search using Brave, bounded source-page reading, and evidence-constrained LLM assessment. Open `/en/solutions` for the English UI; the existing procurement UI remains at `/ru/search`. Configure `BRAVE_SEARCH_API_KEY` and `OPENROUTER_API_KEY` in `.env`; `OPENROUTER_MODEL` defaults to `openai/gpt-oss-120b` (paid OpenRouter credits). Groq is paused by default for this mode (`SOLUTION_GROQ_ENABLED=0`); set it to `1` to restore Groq as primary with OpenRouter fallback. If the LLM fails, the response returns checked sources and a warning without claiming a recommendation ranking.
+>>>>>>> Stashed changes
 
 A fully prepared stack reports `status: "ok"`, semantic readiness, and a ready evidence catalog. Missing semantic prerequisites result in degraded retrieval; a health response alone does not prove the organizer tables are populated. Use `ingest-status` to check their reconciliation.
 

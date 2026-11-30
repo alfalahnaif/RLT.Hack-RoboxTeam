@@ -61,6 +61,13 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
       HF_HUB_OFFLINE: "1"          # demo freeze: the pinned model is loaded from the local `models` volume only
       TRANSFORMERS_OFFLINE: "1"
+      BRAVE_SEARCH_API_KEY: ${BRAVE_SEARCH_API_KEY:-}
+      SOLUTION_LLM_API_KEY: ${OKPD2_LLM_API_KEY:-}
+      SOLUTION_LLM_BASE_URL: ${OKPD2_LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      SOLUTION_LLM_MODEL: ${OKPD2_LLM_MODEL:-qwen/qwen3.8-27b}
+      SOLUTION_GROQ_ENABLED: ${SOLUTION_GROQ_ENABLED:-0}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-openai/gpt-oss-120b}
     working_dir: /srv/backend
     command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.api.main:app --host 0.0.0.0 --port 8000"]
     ports:

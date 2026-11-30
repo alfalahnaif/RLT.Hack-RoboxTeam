@@ -115,7 +115,7 @@ class SupplierResult(BaseModel):
     rank: int
     supplier_id: str
     inn: str
-    company_name: str | None = Field(description="Known only from curated evidence; procurement data has no supplier names.")
+    company_name: str | None = Field(description="Stored legal identity or curated evidence; procurement data has no supplier names.")
     registration_region: str | None
     score: float
     role: str | None = Field(description="Market role from curated evidence; null when no source establishes it.")

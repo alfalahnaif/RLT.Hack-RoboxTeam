@@ -8,6 +8,7 @@ import { Card, CardBody } from "@/components/ui/card";
 import { ScoreStat } from "@/components/ui/score";
 import { SupplierProfileLink } from "../supplier-360/profile-link";
 import type { ContactSource, SupplierContact, SupplierFreshness, SupplierSearchResponse, SupplierSearchResult } from "@/lib/api/types";
+import { supplierLabel } from "../results/chart-data";
 
 type ExternalResult = SupplierSearchResponse["external_expansion"][number]["candidates"][number];
 
@@ -165,7 +166,8 @@ function whyLines(s: SupplierSearchResult, rankingCode: string | null, tr: Retur
 export function HistoricalSupplierCard({ supplier, rankingCode = null }: { supplier: SupplierSearchResult; rankingCode?: string | null }) {
   const t = useTranslations("marketProduct");
   const tr = useTranslations("analysis.suppliers.reasons");
-  const name = supplier.company_name || t("companyUnavailable");
+  const hasName = Boolean(supplier.company_name?.trim());
+  const name = supplierLabel(supplier.company_name, supplier.inn, t("inn"));
   const why = whyLines(supplier, rankingCode, tr);
   return (
     <Card>
@@ -174,8 +176,8 @@ export function HistoricalSupplierCard({ supplier, rankingCode = null }: { suppl
           <div className="flex min-w-0 items-start gap-3">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary-700 text-sm font-semibold text-white" aria-label={t("rank", { rank: supplier.rank })}>{supplier.rank}</span>
             <div className="min-w-0">
-              <h3 className="break-words text-base font-semibold text-heading">{name}</h3>
-              <p className="mt-0.5 text-xs text-muted">{t("inn")}: <span dir="ltr">{supplier.inn}</span></p>
+              <h3 dir={hasName ? undefined : "ltr"} className="break-words text-base font-semibold text-heading">{name}</h3>
+              <p className="mt-0.5 text-xs text-muted">{hasName ? <>{t("inn")}: <span dir="ltr">{supplier.inn}</span></> : t("companyUnavailable")}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <Badge size="sm" color="info">{t(`role.${roleKey(supplier.role)}`)}</Badge>
                 <VerificationBadge status={supplier.role_evidence_status} />

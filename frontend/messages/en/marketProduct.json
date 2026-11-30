@@ -17,6 +17,7 @@
   "invalidRegion": "Enter a two-digit region code or leave it blank.",
   "resultsTitle": "Supplier search results",
   "resultsSubtitle": "Historical suppliers and curated external candidates are shown separately.",
+  "namesLoading": "Fetching registered company names in the background…",
   "searchAgain": "New search",
   "interpreted": "Interpreted query",
   "interpretedAs": "Search terms",
@@ -62,7 +63,7 @@
   "noExternal": "No curated external evidence is available for this category. This does not mean no external suppliers exist.",
   "rank": "Rank {rank}",
   "inn": "INN",
-  "companyUnavailable": "Company name unavailable",
+  "companyUnavailable": "Company name not verified yet",
   "score": "Match score",
   "role": {
     "manufacturer": "Manufacturer",

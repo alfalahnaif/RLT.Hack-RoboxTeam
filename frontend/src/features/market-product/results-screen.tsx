@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +12,8 @@ import { api, supplierExportUrl } from "@/lib/api/client";
 import type { SupplierSearchResponse } from "@/lib/api/types";
 import { useAsync } from "@/lib/use-async";
 import { PageSkeleton } from "../shared/skeletons";
+import { ScoreCharts } from "../results/score-charts";
+import { supplierLabel } from "../results/chart-data";
 import { ExternalSupplierCard, HistoricalSupplierCard } from "./supplier-cards";
 
 export function MarketProductResultsScreen({ query, okpd2, region }: { query: string; okpd2: string | null; region: string | null }) {
@@ -19,6 +22,28 @@ export function MarketProductResultsScreen({ query, okpd2, region }: { query: st
     () => api.supplierSearch({ query, okpd2, region, limit: 20 }),
     [query, okpd2, region],
   );
+  const searchResult = run.status === "success" ? run.data : null;
+  const [nameState, setNameState] = useState<{ names: Record<string, string>; pending: boolean }>({ names: {}, pending: false });
+
+  useEffect(() => {
+    if (!searchResult) return;
+    const inns = searchResult.suppliers.filter((supplier) => !supplier.company_name).map((supplier) => supplier.inn);
+    if (!inns.length) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const poll = async () => {
+      try {
+        const next = await api.supplierNames(inns);
+        if (cancelled) return;
+        setNameState((current) => ({ names: { ...current.names, ...next.names }, pending: next.pending }));
+        if (next.pending) timer = setTimeout(poll, 4000);
+      } catch {
+        if (!cancelled) setNameState((current) => ({ ...current, pending: false }));
+      }
+    };
+    void poll();
+    return () => { cancelled = true; if (timer) clearTimeout(timer); };
+  }, [searchResult]);
 
   if (run.status === "loading") return <><PageHeader title={t("resultsTitle")} description={t("loading")} /><PageSkeleton blocks={3} /></>;
   if (run.status === "error") return (
@@ -29,6 +54,9 @@ export function MarketProductResultsScreen({ query, okpd2, region }: { query: st
   );
 
   const data = run.data;
+  const suppliers = data.suppliers.map((supplier) => ({
+    ...supplier, company_name: nameState.names[supplier.inn] ?? supplier.company_name,
+  }));
   const classification = data.classification;
   const hasWarning = (code: string) => classification.warnings.some((warning) => warning.startsWith(code));
   const categoryUncertain = hasWarning("CATEGORY_UNCERTAIN");
@@ -75,6 +103,9 @@ export function MarketProductResultsScreen({ query, okpd2, region }: { query: st
         {classification.text_okpd2_alignment === "MISMATCH" ? <Alert tone="warning" appearance="inline" description={t("mismatchWarning")} /> : null}
 
         <PoolHealthPanel entry={selectedPool} />
+        {nameState.pending && suppliers.some((supplier) => !supplier.company_name)
+          ? <p className="text-xs text-muted" role="status">{t("namesLoading")}</p> : null}
+        {suppliers.length ? <ScoreCharts scores={suppliers.map((supplier) => supplier.score)} ranked={suppliers.map((supplier) => ({ supplier_id: supplier.supplier_id, name: supplierLabel(supplier.company_name, supplier.inn, t("inn")), score: supplier.score }))} /> : null}
 
         <section aria-labelledby="historical-title" className="flex flex-col gap-3">
           <div>
@@ -82,7 +113,7 @@ export function MarketProductResultsScreen({ query, okpd2, region }: { query: st
               {exploratory ? <Badge color="warning">{t("exploratoryBadge")}</Badge> : null}</div>
             <p className="text-sm text-muted">{exploratory ? t("exploratorySubtitle") : t("historicalSubtitle")}</p>
           </div>
-          {data.suppliers.length ? <ol className="grid gap-3 lg:grid-cols-2">{data.suppliers.map((supplier) => <li key={supplier.supplier_id}><HistoricalSupplierCard supplier={supplier} rankingCode={classification.ranking_okpd2} /></li>)}</ol>
+          {suppliers.length ? <ol className="grid gap-3 lg:grid-cols-2">{suppliers.map((supplier) => <li key={supplier.supplier_id}><HistoricalSupplierCard supplier={supplier} rankingCode={classification.ranking_okpd2} /></li>)}</ol>
             : <Alert tone="info" appearance="inline" description={t("noHistorical")} />}
         </section>
 

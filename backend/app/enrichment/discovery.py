@@ -149,6 +149,23 @@ class BraveSearchApi:
             hits += self.parse(body, q)
         return hits
 
+    def search_web(self, query: str, *, count: int = 10, country: str = "ALL", search_lang: str = "en") -> list[SearchHit]:
+        """General web discovery, separate from Russian legal-entity lookup.
+
+        Search hits are leads. Callers must verify claims on the source pages.
+        """
+        q = query.strip()
+        if not q or len(q) > 600 or len(q.split()) > 75:
+            raise ValueError("Brave query must contain 1–600 characters and at most 75 words")
+        if not 1 <= count <= 20:
+            raise ValueError("Brave web result count must be between 1 and 20")
+        if not (country == "ALL" or re.fullmatch(r"[A-Z]{2}", country)) or not re.fullmatch(r"[a-z]{2,5}", search_lang):
+            raise ValueError("invalid Brave country or search language")
+        params = {"q": q, "count": count, "country": country, "search_lang": search_lang, "result_filter": "web"}
+        url = f"{self.URL}?{urlencode(params)}"
+        body = self.fetcher.request_json(url, {"Accept": "application/json", "X-Subscription-Token": self.api_key})
+        return self.parse(body, q)
+
 
 class YandexSearchApi:
     """Yandex Search API, XML interface (https://yandex.ru/search/xml?folderid=…&apikey=…)."""

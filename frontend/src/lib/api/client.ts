@@ -72,6 +72,24 @@ async function http<T>(path: string, init?: RequestInit, base = BASE): Promise<T
   return (await res.json()) as T;
 }
 
+export type SolutionSearchResponse = {
+  query: string;
+  plan: { search_queries: string[]; criteria: { name: string; weight: number; required: boolean }[] };
+  candidates: {
+    provider: string; offering: string; url: string; score: number; evidence_coverage: number;
+    ratings: { criterion: string; score: number | null; quote: string | null; page_id: string | null }[];
+    eligibility: "VERIFIED" | "NEEDS_VERIFICATION"; missing_requirements: string[];
+  }[];
+  pages_checked: number;
+  sources: { id: string; url: string; title: string; checked_at: string }[];
+  searched_at: string;
+  warnings: string[];
+};
+
+export function solutionSearch(query: string): Promise<SolutionSearchResponse> {
+  return http<SolutionSearchResponse>("/solution-search", { method: "POST", body: JSON.stringify({ query }) });
+}
+
 async function viaMock<T>(fn: () => Promise<T>): Promise<T> {
   try {
     return await fn();
@@ -112,6 +130,8 @@ const analysisUnavailable = () => Promise.reject(new ApiError(503, "SEARCH_UNAVA
 
 export const api = {
   supplierSearch: (req: SupplierSearchRequest) => http<SupplierSearchResponse>("/supplier-search", { method: "POST", body: JSON.stringify(req) }),
+  supplierNames: (inns: string[]) => http<{ names: Record<string, string>; pending: boolean }>(
+    "/supplier-search/names", { method: "POST", body: JSON.stringify({ inns }) }),
   search: (req: SearchRequest) => (live ? http<SearchResponse>("/search", { method: "POST", body: JSON.stringify(req) }) : viaMock(() => mock.search(req))),
   getSearch: (requestId: string) => (live ? http<SearchResponse>(`/searches/${encodeURIComponent(requestId)}`) : viaMock(() => mock.getSearch(requestId))),
   listSearches: () => (live ? http<SearchRunSummary[]>("/searches") : viaMock(() => mock.listSearches())),

@@ -1,9 +1,9 @@
 import { defineRouting } from "next-intl/routing";
 
-/** UI locales (OQ-22): Russian is the primary UI language, English secondary. Both are LTR. */
+/** English is the primary global technology UI; Russian procurement remains available. */
 export const routing = defineRouting({
-  locales: ["ru", "en"],
-  defaultLocale: "ru",
+  locales: ["en", "ru"],
+  defaultLocale: "en",
 });
 
 export type Locale = (typeof routing.locales)[number];

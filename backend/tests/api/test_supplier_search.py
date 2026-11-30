@@ -185,10 +185,13 @@ def test_technical_tokens_are_kept(client):
     assert any("a515-57-50r7" in (p or "") for p in d["suppliers"][0]["historical_evidence"]["best_products"])
 
 
-def test_no_contact_is_never_invented(client):
+def test_no_contact_or_name_is_invented(client):
     d = post(client, query=MILK_TEXT, okpd2=MILK_CODE)
+    with psycopg.connect(database_url()) as conn:
+        stored_names = dict(conn.execute("SELECT inn, legal_name FROM supplier_enrichment_profile WHERE legal_name IS NOT NULL").fetchall())
     for s_ in d["suppliers"]:                                          # historical suppliers: no curated profile / contact record
-        assert s_["company_name"] is None and s_["role"] is None and s_["role_evidence_status"] == "NO_EVIDENCE"
+        assert s_["company_name"] == stored_names.get(s_["inn"])
+        assert s_["role"] is None and s_["role_evidence_status"] == "NO_EVIDENCE"
         assert s_["contact"] is None and s_["freshness"] is None
     cands = [x for e in d["external_expansion"] for x in e["candidates"]]
     for x in cands:                                                    # every populated contact field has its own source

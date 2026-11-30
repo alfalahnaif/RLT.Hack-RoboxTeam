@@ -8,6 +8,12 @@
   "sortedByMatch": "sorted by match",
   "loadMore": "Show more",
   "meta": "Response time {ms} ms · ranking {ranking} · parser {parser}",
+  "charts": {
+    "title": "Match score distribution",
+    "description": "Suppliers shown in this search: {count}. Scores are grouped into ranges.",
+    "leadersTitle": "Highest match scores",
+    "leadersDescription": "Top {count} historical suppliers shown below."
+  },
   "notFound": {
     "title": "Search results unavailable",
     "text": "The link has expired or the search ran in another session. Please search again."

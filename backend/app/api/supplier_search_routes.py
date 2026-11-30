@@ -6,8 +6,10 @@ from typing import Literal
 import psycopg
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import JSONResponse, Response
+from pydantic import BaseModel, Field, field_validator
 
 from app.api import supplier_search as S
+from app.api.supplier_name_resolution import cached_names, name_resolution_queue, valid_inn
 from app.api.supplier_search_models import SupplierSearchRequest, SupplierSearchResponse
 from app.enrichment.catalog import EvidenceCatalogError
 from app.search.text_query import InvalidQuery
@@ -36,6 +38,34 @@ def _run(req: SupplierSearchRequest) -> SupplierSearchResponse:
                          "Pool health and curated external expansion are added per analyzed code. No price claims.")
 def supplier_search(req: SupplierSearchRequest) -> SupplierSearchResponse:
     return _run(req)
+
+
+class SupplierNamesRequest(BaseModel):
+    inns: list[str] = Field(min_length=1, max_length=20)
+
+    @field_validator("inns")
+    @classmethod
+    def check_inns(cls, inns: list[str]) -> list[str]:
+        if any(not valid_inn(inn) for inn in inns):
+            raise ValueError("each INN must contain 10 or 12 digits")
+        return list(dict.fromkeys(inns))
+
+
+class SupplierNamesResponse(BaseModel):
+    names: dict[str, str]
+    pending: bool
+
+
+@router.post("/supplier-search/names", response_model=SupplierNamesResponse,
+             summary="Get cached legal names and queue missing INNs for name-only registry lookup")
+def supplier_names(req: SupplierNamesRequest) -> SupplierNamesResponse:
+    try:
+        with psycopg.connect(database_url()) as conn:
+            names = cached_names(conn, req.inns)
+    except psycopg.Error as e:
+        raise HTTPException(503, detail={"code": "HISTORICAL_DATA_UNAVAILABLE", "message": str(e)}) from e
+    pending = name_resolution_queue.enqueue([inn for inn in req.inns if inn not in names])
+    return SupplierNamesResponse(names=names, pending=pending)
 
 
 @router.get("/supplier-search/{search_id}/export", summary="Export a supplier search for CRM / ERP / SRM (json or csv)",
