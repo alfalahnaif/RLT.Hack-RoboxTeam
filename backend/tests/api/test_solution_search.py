@@ -362,3 +362,141 @@ def test_cyrillic_provider_name_matches_its_official_domain():
                 {"criterion": "Training", "score": 5, "quote": "проводит обучение MasterSCADA 4D", "page_id": "p1"}]}]}
 
     assert len(assess_pages("training", plan, pages, FakeLlm())) == 1
+
+
+@pytest.mark.parametrize("quote,page_id", [("   ", "p1"), ("Arabic support", "p2"), ("Arabic support", "missing")])
+def test_required_claim_needs_nonempty_quote_on_same_vendor(quote, page_id):
+    plan = NeedPlan(search_queries=["support"], criteria=[
+        Criterion(name="Arabic", weight=1, required=True), Criterion(name="Ticketing", weight=1)])
+    pages = [EvidencePage(id="p1", url="https://vendor.example/product", title="Vendor", text="Ticketing platform"),
+             EvidencePage(id="p2", url="https://other.example/product", title="Other", text="Arabic support")]
+
+    class Llm:
+        def assess(self, *args):
+            return {"candidates": [{"provider": "Vendor", "offering": "Support", "page_id": "p1", "ratings": [
+                {"criterion": "Arabic", "score": 5, "quote": quote, "page_id": page_id},
+                {"criterion": "Ticketing", "score": 4, "quote": "Ticketing platform", "page_id": "p1"}]}]}
+
+    result = assess_pages("Arabic support", plan, pages, Llm())
+    assert result[0].eligibility == "NEEDS_VERIFICATION"
+    assert result[0].missing_requirements == ["Arabic"]
+    assert result[0].ratings[0].score is None
+    assert result[0].ratings[0].quote is None
+
+
+def test_redirected_page_is_attributed_to_final_domain(monkeypatch):
+    from app.api.solution_search import FetchedPage
+
+    class Llm:
+        def plan(self, need):
+            return NeedPlan(search_queries=["support"], criteria=[Criterion(name="Fit", weight=1)])
+
+        def assess(self, *args):
+            return {"candidates": []}
+
+    monkeypatch.setattr("app.api.solution_search.BraveSearchApi.search_web",
+                        lambda *a, **k: [SearchHit("https://old.example/product", "BRAVE", 0)])
+    result = run_search("support software", brave_key="test", llm=Llm(),
+                        fetch=lambda url: FetchedPage("https://vendor.example/product", "Vendor product"))
+    assert result.sources[0].url == "https://vendor.example/product"
+
+
+def test_solution_routes_and_configuration_errors(monkeypatch):
+    from fastapi.testclient import TestClient
+    from app.api.main import app
+
+    monkeypatch.setenv("SEMANTIC_WARMUP", "0")
+    for key in ("BRAVE_SEARCH_API_KEY", "SOLUTION_LLM_API_KEY", "OPENROUTER_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+    routes = {(method, route.path) for route in app.routes for method in getattr(route, "methods", [])}
+    assert {("POST", "/api/v1/solution-search"), ("POST", "/api/v1/solution-discovery"),
+            ("POST", "/api/v1/supplier-search"), ("GET", "/api/v1/health")} <= routes
+    with TestClient(app) as client:
+        for endpoint in ("solution-search", "solution-discovery"):
+            response = client.post("/api/v1/" + endpoint, json={"query": "support software"})
+            assert response.status_code == 503
+            assert response.json()["detail"]["code"] == "BRAVE_NOT_CONFIGURED"
+        monkeypatch.setenv("BRAVE_SEARCH_API_KEY", "test-not-used")
+        response = client.post("/api/v1/solution-search", json={"query": "support software"})
+        assert response.status_code == 503
+        assert response.json()["detail"]["code"] == "SOLUTION_LLM_NOT_CONFIGURED"
+
+
+@pytest.mark.parametrize("url", ["https://localhost/", "https://127.0.0.1/", "https://[::1]/",
+    "https://10.1.2.3/", "https://172.16.0.1/", "https://192.168.1.1/", "https://169.254.169.254/",
+    "https://[fe80::1]/", "https://user:pass@vendor.example/", "https://@vendor.example/",
+    "http://vendor.example/", "https://vendor.example:99999/"])
+def test_unsafe_page_urls_are_rejected_before_fetch(monkeypatch, url):
+    from app.api.solution_search import _pinned_url
+
+    def no_dns(*args, **kwargs):
+        raise AssertionError("unsafe URL reached DNS")
+
+    monkeypatch.setattr("app.api.solution_search.socket.getaddrinfo", no_dns)
+    with pytest.raises(ValueError):
+        _pinned_url(url)
+
+
+@pytest.mark.parametrize("addresses", [["127.0.0.1"], ["10.0.0.1"], ["169.254.1.1"],
+                                      ["93.184.216.34", "::1"], []])
+def test_private_or_mixed_dns_answers_are_rejected(monkeypatch, addresses):
+    from app.api.solution_search import _pinned_url
+    monkeypatch.setattr("app.api.solution_search.socket.getaddrinfo",
+                        lambda *a, **k: [(2, 1, 6, "", (address, 443)) for address in addresses])
+    with pytest.raises(ValueError):
+        _pinned_url("https://vendor.example/")
+
+
+def test_fetch_pins_public_ip_preserves_tls_name_and_rechecks_redirect(monkeypatch):
+    from app.api.solution_search import fetch_page
+    real_client = httpx.Client
+    requests, resolutions = [], []
+
+    def resolve(host, port, **kwargs):
+        resolutions.append(host)
+        return [(2, 1, 6, "", ("93.184.216.34", port))]
+
+    def handler(request):
+        requests.append(request)
+        if len(requests) == 1:
+            return httpx.Response(302, headers={"Location": "https://other.example/final"})
+        return httpx.Response(200, headers={"Content-Type": "text/html"}, text="<p>Evidence</p>")
+
+    def client(**kwargs):
+        assert kwargs["follow_redirects"] is False and kwargs["trust_env"] is False
+        assert kwargs["timeout"] == 6
+        assert kwargs["limits"].max_keepalive_connections == 0
+        return real_client(**kwargs, transport=httpx.MockTransport(handler))
+
+    monkeypatch.setattr("app.api.solution_search.socket.getaddrinfo", resolve)
+    monkeypatch.setattr("app.api.solution_search.httpx.Client", client)
+    page = fetch_page("https://vendor.example/start")
+    assert page.url == "https://other.example/final" and page.text == "Evidence"
+    assert resolutions == ["vendor.example", "other.example"]  # exactly one resolution per hop
+    assert all(r.url.host == "93.184.216.34" for r in requests)
+    assert [r.headers["Host"] for r in requests] == ["vendor.example", "other.example"]
+    assert [r.extensions["sni_hostname"] for r in requests] == ["vendor.example", "other.example"]
+
+
+@pytest.mark.parametrize("mode", ["private_redirect", "large", "not_html", "redirect_loop", "missing_location"])
+def test_fetch_bounds_and_unsafe_redirects_remain_enforced(monkeypatch, mode):
+    from app.api.solution_search import fetch_page
+    real_client = httpx.Client
+    requests = []
+    monkeypatch.setattr("app.api.solution_search.socket.getaddrinfo",
+                        lambda *a, **k: [(2, 1, 6, "", ("93.184.216.34", 443))])
+
+    def handler(request):
+        requests.append(request)
+        if mode == "missing_location":
+            return httpx.Response(302)
+        if mode in ("private_redirect", "redirect_loop"):
+            return httpx.Response(302, headers={"Location": "https://127.0.0.1/" if mode == "private_redirect" else "/again"})
+        return httpx.Response(200, headers={"Content-Type": "text/html" if mode == "large" else "application/json"},
+                              content=b"x" * (500_001 if mode == "large" else 10))
+
+    monkeypatch.setattr("app.api.solution_search.httpx.Client",
+                        lambda **kwargs: real_client(**kwargs, transport=httpx.MockTransport(handler)))
+    with pytest.raises(ValueError):
+        fetch_page("https://vendor.example/")
+    assert len(requests) == (3 if mode == "redirect_loop" else 1)

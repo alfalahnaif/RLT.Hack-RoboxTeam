@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { PageHeader } from "@/components/ui/page-header";
 import { Link } from "@/i18n/navigation";
 import { solutionSearch, type SolutionSearchResponse } from "@/lib/api/client";
+import { rankSolutions } from "./ranking";
 
 export function SolutionsScreen() {
   const [query, setQuery] = useState("");
@@ -27,13 +28,7 @@ export function SolutionsScreen() {
     finally { setLoading(false); }
   }
 
-  const ranked = result ? result.candidates.map(candidate => {
-    const known = candidate.ratings.filter(rating => rating.score !== null);
-    const knownWeight = known.reduce((sum, rating) => sum + (weights[rating.criterion] ?? 1), 0);
-    const totalWeight = result.plan.criteria.reduce((sum, criterion) => sum + (weights[criterion.name] ?? criterion.weight), 0);
-    const score = knownWeight ? Math.round(known.reduce((sum, rating) => sum + (weights[rating.criterion] ?? 1) * (rating.score ?? 0), 0) / knownWeight / 5 * 100) : 0;
-    return { ...candidate, score, evidence_coverage: totalWeight ? knownWeight / totalWeight : 0 };
-  }).sort((a, b) => Number(a.eligibility !== "VERIFIED") - Number(b.eligibility !== "VERIFIED") || b.evidence_coverage - a.evidence_coverage || b.score - a.score) : [];
+  const ranked = result ? rankSolutions(result, weights) : [];
 
   return <>
     <PageHeader title="Find the right technology" description="Describe your need. We search current vendor pages and show what the evidence supports."

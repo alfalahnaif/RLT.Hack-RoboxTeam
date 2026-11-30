@@ -10,6 +10,10 @@ class FakeFetcher:
     def __init__(self, payload):
         self.payload = payload
         self.calls = []
+        self.closed = False
+
+    def close(self):
+        self.closed = True
 
     def request_json(self, url, headers):
         self.calls.append((url, headers))
@@ -69,4 +73,5 @@ def test_solution_discovery_returns_global_leads_as_unverified(monkeypatch):
     assert response.status_code == 200, response.text
     data = response.json()
     assert data["query"] == "AI document search"
+    assert fetcher.closed
     assert data["results"] == [{"url": "https://vendor.example/product", "title": "Vendor product", "snippet": "A snippet", "source": "BRAVE_SEARCH_API", "evidence_status": "UNVERIFIED_SEARCH_HIT"}]

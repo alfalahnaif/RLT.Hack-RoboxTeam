@@ -21,7 +21,7 @@ FAILURE_COOLDOWN_SECONDS = 3600.0
 
 
 def valid_inn(inn: str) -> bool:
-    return bool(re.fullmatch(r"(?:\d{10}|\d{12})", inn))
+    return bool(re.fullmatch(r"(?:[0-9]{10}|[0-9]{12})", inn))
 
 
 def cached_names(conn: Connection, inns: list[str]) -> dict[str, str]:

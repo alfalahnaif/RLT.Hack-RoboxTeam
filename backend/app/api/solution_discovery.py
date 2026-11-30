@@ -45,8 +45,9 @@ def _public_https(url: str) -> bool:
     try:
         parts = urlsplit(url)
         host = (parts.hostname or "").lower().rstrip(".")
-        if parts.scheme != "https" or not host or parts.username or parts.password:
+        if parts.scheme != "https" or not host or parts.username is not None or parts.password is not None:
             return False
+        _ = parts.port  # Reject malformed/out-of-range ports before any request.
         if host == "localhost" or host.endswith((".local", ".localhost", ".internal")):
             return False
         try:
@@ -63,14 +64,17 @@ def discover(req: DiscoveryRequest) -> DiscoveryResponse:
     key = os.getenv("BRAVE_SEARCH_API_KEY", "").strip()
     if not key:
         raise HTTPException(503, detail={"code": "BRAVE_NOT_CONFIGURED", "message": "BRAVE_SEARCH_API_KEY is not configured"})
+    fetcher = make_fetcher()
     try:
-        hits = BraveSearchApi(key, make_fetcher()).search_web(req.query, count=req.limit)
+        hits = BraveSearchApi(key, fetcher).search_web(req.query, count=req.limit)
     except ValueError as exc:
         raise HTTPException(422, detail={"code": "INVALID_QUERY", "message": str(exc)}) from exc
     except SourceRateLimited as exc:
         raise HTTPException(503, detail={"code": "BRAVE_RATE_LIMITED", "message": str(exc)}) from exc
     except SourceUnavailable as exc:
         raise HTTPException(503, detail={"code": "BRAVE_UNAVAILABLE", "message": str(exc)}) from exc
+    finally:
+        fetcher.close()
     seen: set[str] = set()
     results: list[DiscoveryLead] = []
     for hit in hits:

@@ -6,6 +6,7 @@ import json
 import os
 import re
 import socket
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Literal
 from urllib.parse import urljoin, urlsplit
@@ -130,7 +131,8 @@ def assess_pages(need: str, plan: NeedPlan, pages: list[EvidencePage], llm) -> l
                 continue
             seen.add(rating.criterion)
             source = by_id.get(rating.page_id or "")
-            grounded = (rating.score is not None and source is not None and rating.quote
+            grounded = (rating.score is not None and source is not None and rating.quote and rating.quote.strip()
+                        and registrable_domain(urlsplit(source.url).hostname or "").casefold() == domain
                         and rating.quote.strip().casefold() in source.text.casefold())
             accepted.append(rating if grounded else Rating(criterion=rating.criterion))
         for name in criteria:
@@ -246,26 +248,43 @@ class FailoverSolutionLlm:
         return self._call("assess", need, plan, pages)
 
 
-def _public_dns(url: str) -> bool:
+def _pinned_url(url: str) -> httpx.URL:
+    """Resolve once and connect to a vetted IP, avoiding a second DNS lookup race."""
     if not _public_https(url):
-        return False
-    host = urlsplit(url).hostname
+        raise ValueError("unsafe page URL")
+    original = httpx.URL(url)
     try:
-        addresses = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
-    except OSError:
-        return False
-    return bool(addresses) and all(ipaddress.ip_address(item[4][0]).is_global for item in addresses)
+        addresses = socket.getaddrinfo(original.host, original.port or 443, type=socket.SOCK_STREAM)
+    except OSError as exc:
+        raise ValueError("unresolvable page URL") from exc
+    if not addresses or not all(ipaddress.ip_address(item[4][0]).is_global for item in addresses):
+        raise ValueError("unsafe page address")
+    return original.copy_with(host=addresses[0][4][0])
 
 
-def fetch_page(url: str) -> str:
+@dataclass(frozen=True)
+class FetchedPage:
+    url: str
+    text: str
+
+
+def fetch_page(url: str) -> FetchedPage:
     """Bounded page fetch. Every redirect target is checked before requesting it."""
-    with httpx.Client(timeout=6, follow_redirects=False, trust_env=False) as client:
+    # No pooled TLS connection may be reused across different domains sharing an IP.
+    with httpx.Client(timeout=6, follow_redirects=False, trust_env=False,
+                      limits=httpx.Limits(max_keepalive_connections=0)) as client:
         for _ in range(3):
-            if not _public_dns(url):
-                raise ValueError("unsafe or unresolvable page URL")
-            with client.stream("GET", url, headers={"User-Agent": "SupplierRadar/0.2", "Accept": "text/html"}) as response:
+            pinned = _pinned_url(url)
+            original = httpx.URL(url)
+            with client.stream("GET", pinned,
+                               headers={"User-Agent": "SupplierRadar/0.2", "Accept": "text/html",
+                                        "Host": original.netloc.decode("ascii")},
+                               extensions={"sni_hostname": original.raw_host.decode("ascii")}) as response:
                 if response.status_code in (301, 302, 303, 307, 308):
-                    url = urljoin(url, response.headers["location"])
+                    location = response.headers.get("location")
+                    if not location:
+                        raise ValueError("redirect without a location")
+                    url = urljoin(url, location)
                     continue
                 response.raise_for_status()
                 if "text/html" not in response.headers.get("content-type", ""):
@@ -275,7 +294,8 @@ def fetch_page(url: str) -> str:
                     content.extend(chunk)
                     if len(content) > 500_000:
                         raise ValueError("page too large")
-                return html_to_text(content.decode(response.encoding or "utf-8", errors="replace"))[:12000]
+                return FetchedPage(url=url, text=html_to_text(
+                    content.decode(response.encoding or "utf-8", errors="replace"))[:12000])
     raise ValueError("too many redirects")
 
 
@@ -365,29 +385,36 @@ def run_search(query: str, *, brave_key: str, llm: SolutionLlm, fetch=fetch_page
         warnings.append(f"LLM planning unavailable ({status or type(exc).__name__}); using focused web queries")
     normalize_required_criteria(plan, query)
     enforce_explicit_requirements(plan, query)
-    brave = BraveSearchApi(brave_key, HttpFetcher(timeout=8, min_interval=0))
+    fetcher = HttpFetcher(timeout=8, min_interval=0)
+    brave = BraveSearchApi(brave_key, fetcher)
     russian_market = bool(re.search(r"\b(russia|russian)\b|росси", query, re.I))
     if russian_market:
         localized = russian_market_query(query)
         if localized and localized not in plan.search_queries:
             plan.search_queries = [localized, *plan.search_queries[:2]]
     hits: list[SearchHit] = []
-    for search_query in plan.search_queries:
-        try:
-            options = {"count": 10, "country": "RU", "search_lang": "ru"} if russian_market else {"count": 10}
-            hits.extend(brave.search_web(search_query, **options))
-        except Exception as exc:
-            warnings.append(f"Brave query failed: {type(exc).__name__}")
+    try:
+        for search_query in plan.search_queries:
+            try:
+                options = {"count": 10, "country": "RU", "search_lang": "ru"} if russian_market else {"count": 10}
+                hits.extend(brave.search_web(search_query, **options))
+            except Exception as exc:
+                warnings.append(f"Brave query failed: {type(exc).__name__}")
+    finally:
+        fetcher.close()
     pages: list[EvidencePage] = []
     for hit in choose_pages(hits, limit=8):
         try:
-            content = fetch(hit.url)
+            fetched = fetch(hit.url)
+            # Injected text-only fetchers remain useful for deterministic tests.
+            content = fetched.text if isinstance(fetched, FetchedPage) else fetched
+            source_url = fetched.url if isinstance(fetched, FetchedPage) else hit.url
             if content.strip():
-                pages.append(EvidencePage(id=f"p{len(pages)+1}", url=hit.url, title=hit.title,
+                pages.append(EvidencePage(id=f"p{len(pages)+1}", url=source_url, title=hit.title,
                                           text=content[:7000 if russian_market else 3500]))
                 if len(pages) == 5:
                     break
-        except (ValueError, httpx.HTTPError, OSError):
+        except (ValueError, httpx.HTTPError, httpx.InvalidURL, OSError):
             warnings.append(f"Could not verify page: {urlsplit(hit.url).hostname}")
     try:
         candidates = assess_pages(query, plan, pages, llm) if pages else []

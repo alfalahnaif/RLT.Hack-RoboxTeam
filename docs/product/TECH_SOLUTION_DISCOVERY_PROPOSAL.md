@@ -1,86 +1,77 @@
 # Global Technology Solution Discovery
 
-**Status:** Product and implementation proposal updated from the professor's direction and the owner's decisions on 12 November 2026. Brave discovery, bounded page reading, evidence-constrained LLM assessment, and an English search/results screen are implemented. Further validation and richer comparison controls remain future work.
+## Validation status
+
+- **IMPLEMENTED:** Brave discovery, bounded candidate-page fetching, structured LLM planning/assessment, weighted offering ranking, source references/check times, and the locale-aware Solutions screen. Procurement mode remains available with its existing ranking.
+- **TESTED LOCALLY:** Mocked API/provider tests and focused evidence/URL-safety regression tests, frontend tests, TypeScript, ESLint, production build and configuration-error smoke checks. Exact results and database blockers are recorded below.
+- **LIVE-VALIDATED:** No live Brave/LLM or production validation was performed during this stabilization task. Provider credentials and the populated organizer database were unavailable. Earlier live-test statements are not evidence of this branch's current validation status.
+- **FUTURE WORK:** Stronger independent vendor ownership verification, human evaluation of quote/criterion entailment across representative needs, editable intent before search, richer comparison controls, and persistent caching.
 
 ## Product definition
 
-An English-language assistant for individuals, small businesses, technical teams, and enterprises worldwide. A user describes a technology need. The system searches the live web through **Brave Search API**, identifies relevant companies and offerings, checks claims against official vendor pages, and uses an **LLM to analyze, filter, and compare candidates against evidence and user criteria**. It explains each recommendation with sources and check dates.
+Global Technology Solution mode lets individuals, small businesses, technical teams, and enterprises describe a technology need and compare offerings with their providers. Software, cloud services, implementation partners, model providers, and industrial technology are in scope. There is no universal best company: fit depends on the need and the evidence available.
 
-AI is one of many technology domains. The user may need software, a cloud platform, a managed service, an implementation partner, a model provider, or another technology solution. The ranked unit is the **offering for this need**, with its provider attached. “Best company” requires a use case and criteria; there is no universal winner.
+The global mode is separate from Procurement. Russian procurement records, OKPD2, awards, recency and historical supplier scores never contribute to technology-solution fit. Procurement remains accessible at `/ru/search` and `/en/search`. Solutions is reachable at `/en/solutions` and `/ru/solutions`; the Solutions screen currently uses English copy in both locales. The default locale is English and its landing page opens Solutions.
 
-The existing procurement experience remains available as an **additional mode**. Its Russian procurement data, OKPD2 classification, and historical-supplier scoring do not determine rankings in the global technology mode.
-
-## Decisions
-
-| Topic | Decision |
-| --- | --- |
-| Discovery | Search the live internet per request via Brave Search API. No preloaded company dataset or curated catalog is required. |
-| Evidence | Fetch official company product, documentation, pricing, security, and support pages. A search snippet is a discovery lead, not verified evidence. |
-| Language and market | English interface and search queries; worldwide search without Russia-only filters. Region is a user constraint when requested. |
-| Users | Individuals, small businesses, technical teams, and enterprises. Organization scale affects criteria and ranking. |
-| LLM | Parse the need, expand search terms, extract source-backed claims, evaluate candidates against a rubric, and write the answer. Validate its structured output and evidence references before display. |
-| Procurement | Keep as a separately labeled additional mode with its current API and data. |
-
-## User journey
-
-1. Enter a natural-language need, for example: “Find a support platform for a small team that needs English and Arabic responses, Slack integration, and a modest budget.”
-2. Parse intent into use case, solution type, audience scale, mandatory constraints, preferences, keywords, and unknowns. Show the interpretation for correction.
-3. Generate several focused English search queries. Brave returns candidate pages across the global web.
-4. Deduplicate companies, domains, and offerings. Fetch candidate official pages and verify that each page belongs to the identified provider and supports the claimed offering.
-5. Extract atomic claims with source URL, page title, quoted supporting passage or document location, and check time. Missing or inaccessible information remains **unknown**.
-6. The LLM checks mandatory constraints and rates each remaining candidate on category-specific criteria **using only the verified evidence**. The backend validates claim references, allowed scores, and required fields, then computes a reproducible weighted total from those criterion ratings.
-7. Show 3–5 options with strengths, limitations, criterion contributions, evidence coverage, and links. Changing weights reranks the same verified set; a new search refreshes the evidence.
-
-For “What is the best AI company?”, ask what the user wants to accomplish or show clearly labeled exploratory categories (models, developer platforms, consulting, infrastructure). Do not assert a universal winner.
-
-## Live pipeline
+## Implemented pipeline and contract
 
 ```text
-English user need
-  → LLM structured intent + schema validation
-  → keyword and query generation
-  → Brave Search API (global)
-  → company/offering deduplication
-  → official-page fetch + provider identity checks
-  → LLM claim extraction with source references
-  → LLM criterion assessment constrained to verified claims
-  → backend validation, mandatory filters, weighted ranking
-  → source-grounded answer and comparison
+User need
+  → structured LLM plan (up to 3 queries and 6 weighted criteria)
+  → Brave search (global English by default; Russian queries for Russia-specific needs)
+  → one candidate page per approximate registrable domain; skip obvious blog/article paths
+  → bounded HTML reads (up to 8 attempts, stop after 5 usable pages)
+  → LLM ratings with source IDs and exact source quotes
+  → backend grounding checks, required-criterion filter, weighted ranking
+  → offering/provider cards, fit, coverage, unknowns, source links/check times
 ```
 
-Proposed endpoint: `POST /api/v1/solution-search`, separate from `POST /api/v1/supplier-search`. Request: `query`, optional `audience`, `required`, `preferred`, `weights`, `region`, `limit`. Response: `parsed_need`, `search_queries`, `results`, `criteria`, `evidence`, `unknowns`, `warnings`, `searched_at`. Each result names an offering and its provider, not merely a company.
+`POST /api/v1/solution-discovery` accepts `query` (3–600 characters) and optional `limit` (1–20). It returns `query` and `results` containing URL, title, snippet, source, and `UNVERIFIED_SEARCH_HIT`. Search snippets are leads only; this endpoint does not assess or verify capabilities.
 
-The first release may keep evidence in the response and a short-lived request cache. A persistent company dataset is not a prerequisite. Any cache exists for latency and API use, with check times and explicit refresh, not as the authority on current facts.
+`POST /api/v1/solution-search` accepts **only `query`** (10–1000 characters). It returns `query`, `plan` (queries and weighted criteria), `candidates`, `pages_checked`, `sources`, `searched_at`, and `warnings`. Each candidate has provider, offering, URL, score, evidence coverage, ratings, eligibility, and missing requirements. Audience, region, preferences, and must-haves are currently expressed in query text rather than separate request fields.
 
-## Verification and ranking rules
+The planner generates criteria and initial weights. English explicit `requiring`, `requires`, `must have`, and `must support` clauses are preserved as required criteria by a bounded parser; this is not exhaustive natural-language constraint recognition. Planning failure uses focused fallback queries and marks any resulting candidates `NEEDS_VERIFICATION` rather than claiming the original requirements were all checked. Assessment failure returns checked sources and warnings without a recommendation ranking.
 
-- Brave result position and LLM familiarity do not verify a capability. A claim needs an accessible official page that actually supports it.
-- Official ownership is checked through the domain, navigation from the vendor site, and consistency of provider and offering names. A plausible domain or snippet alone is insufficient.
-- Claims are atomic: “supports SSO” and “offers an EU data region” need separate evidence. Pricing includes its plan and check date when available.
-- Mandatory criteria have three states: **verified match**, **verified mismatch**, **unknown**. A mismatch excludes a candidate; unknown cannot silently pass as a match.
-- The LLM evaluates each criterion from supplied evidence IDs and returns a structured rating plus cited IDs. The backend rejects unknown IDs, unsupported assertions, invalid ranges, and missing mandatory decisions. Backend calculation applies the user weights to accepted ratings; it shows the values and contributions.
-- Report fit score and evidence coverage separately. A high fit score with thin evidence is clearly provisional. The answer omits unsupported facts.
-- Page fetches are bounded by time and size, block local/private network targets, respect site access rules, and handle failed sources without fabricating results.
+## Evidence and ranking boundaries
 
-## Current repository capabilities and gaps
+- A nonempty quote must occur in a fetched page from the candidate's domain. Unknown page IDs, blank/invented quotes, cross-vendor citations and missing scores become unknown ratings. Brave position and snippets do not verify a claim.
+- Required scores below 3/5 exclude a candidate; unknown required criteria remain `NEEDS_VERIFICATION`. Candidates with no grounded ratings are omitted from ranking. Only candidates whose required ratings pass can be `VERIFIED`.
+- `VERIFIED` is an automated evidence/required-criteria label, not a human audit or independent guarantee of legal ownership, product truth, or semantic entailment. With no required criteria it means there is at least one grounded rating, not that every optional criterion is known.
+- Provider/domain matching is a transliteration/name heuristic using the existing approximate registrable-domain helper. It does not navigate a vendor's site or establish global legal identity. A copied quote may still fail to support the entire criterion; the LLM is instructed against this, and human evaluation remains necessary.
+- Fit is the weighted mean of known ratings, divided by 5 and scaled to 100. Evidence coverage is known criterion weight divided by total weight. Ranking puts verified eligibility first, then coverage, then fit. Unknowns never receive a fabricated score.
+- UI priority changes reweight only the existing response, preserving ratings, source references, eligibility and missing requirements. They perform no new search and cannot restore excluded mismatches. Refreshing evidence requires a new search.
+- Supplier names in Procurement come from the stored registry identity or existing curated sources. A name-only lookup inserts `NOT_ENRICHED`, leaves full enrichment available, and never promotes an existing Supplier 360 profile to complete.
 
-| Existing component | Reuse and required change |
+## Bounded fetching and configuration
+
+Candidate fetches allow HTTPS only, reject embedded credentials and local/private/loopback/link-local targets (including private DNS answers), validate every redirect, and pin the connection to a vetted IP. Original Host and TLS SNI/certificate verification are retained, and pooled TLS connections are not shared across different hostnames at the same IP. Proxy environment variables are ignored. Final redirected URLs are retained as source provenance. The existing bounds remain: 6-second HTTP operation timeout, at most 3 HTTP attempts including redirects, 500,000 response bytes, and 12,000 extracted text characters before the smaller assessment-input cap. The timeout is per HTTP operation, not a total search deadline. No authentication or access-control bypass is performed.
+
+Server configuration:
+
+| Variable | Use |
 | --- | --- |
-| `backend/app/enrichment/discovery.py` Brave adapter | Reuse its official API request and hit parser. Its present query builder starts from a known Russian legal entity and forces `country=RU`, `search_lang=ru`; add a separate general English/global search interface. |
-| `backend/app/enrichment/providers.py` HTTP fetcher | Reuse bounded fetching and source-error handling, with URL safety for arbitrary search hits. Current company identity checks depend on Russian INN/OGRN and cannot verify global vendors. |
-| `backend/app/search/llm_verifier.py` OpenAI-compatible provider | Reuse the transport pattern and environment-based credentials. Its prompt and schema are specific to closed-world OKPD2 verification; add separate tasks for intent, claims, and rubric-based assessment. |
-| Frontend result and comparison patterns | Reuse interactions with a new domain model and English copy. Link Procurement mode separately. |
-| Procurement ranking | Keep for procurement only. Awards, lot recency, and OKPD2 are not evidence of technology-solution fit. |
+| `BRAVE_SEARCH_API_KEY` | Required for both endpoints |
+| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | Default solution LLM; model defaults to `openai/gpt-oss-120b` and may incur paid usage |
+| `SOLUTION_GROQ_ENABLED` | Default `0`; set `1` to enable configured Groq primary with OpenRouter fallback |
+| `SOLUTION_LLM_API_KEY`, `SOLUTION_LLM_BASE_URL`, `SOLUTION_LLM_MODEL` | Optional primary OpenAI-compatible provider; Compose falls back to `OKPD2_LLM_*` values for compatibility |
 
-**Configuration:** `.env.example` documents `BRAVE_SEARCH_API_KEY`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, and `SOLUTION_GROQ_ENABLED`. Docker Compose passes them to the API service. Brave provides web discovery. The current local setting `SOLUTION_GROQ_ENABLED=0` pauses Groq for this mode, so OpenRouter is the only active LLM; the Groq key and code remain intact. `openai/gpt-oss-120b` is selected after a successful live planning and assessment test; it uses paid OpenRouter credits. If the LLM fails, the API returns checked source pages with a warning and no claimed recommendation ranking. `POST /api/v1/solution-discovery` returns explicitly unverified search leads.
+A directly launched Python API uses `SOLUTION_LLM_*` for the optional primary. Missing Brave returns HTTP 503 `BRAVE_NOT_CONFIGURED`; missing solution LLM returns HTTP 503 `SOLUTION_LLM_NOT_CONFIGURED`. Keys are API-service configuration only, never frontend `NEXT_PUBLIC_*` settings. No live provider call is required for local contract tests.
 
-## First release and quality check
+## Local checks and remaining validation
 
-1. Add general Brave queries in English/global mode, with a clear configuration error when the credential is absent.
-2. Add LLM structured intent parsing and query generation with schema validation and a fallback for provider failure.
-3. Fetch official pages and extract claim-level evidence with check times.
-4. Add evidence-constrained LLM assessment, backend validation, mandatory filters, and explainable weighted ranking.
-5. Add English technology search, results, and comparison screens; expose Procurement as an extra mode.
-6. Evaluate representative questions across several technology categories and the four audience types. Check relevance, correctness of cited claims, mandatory-constraint handling, and reranking. Existing OKPD2 metrics do not measure this mode.
+Stabilization checks on 30 November 2026:
 
-**Demo:** A small business asks for a multilingual support platform within a budget. The system shows the parsed need, searches live, checks candidate capabilities on official pages, and explains why the top options differ. Changing privacy or integration priority reranks the candidates. A second question about an enterprise AI document assistant demonstrates another technology category and audience.
+| Check | Result |
+| --- | --- |
+| Requested backend focused command | 65 passed, 19 failed; the failures require the missing canonical database |
+| Requested backend regression command | 462 passed, 39 failed, 14 setup errors; database-backed checks are blocked by missing `DATABASE_URL`/historical data |
+| Focused solution/name tests | All 65 pass within the requested focused run |
+| Frontend | `npm ci`, 22 tests, TypeScript, ESLint and production build pass; build includes `/en/solutions` and `/ru/solutions` |
+| Dependencies | Next.js and matching ESLint config updated to 16.4.6; compatible lockfile fixes yield zero npm audit findings |
+| API smoke | Import/route registration and missing Brave/LLM configuration errors pass; health returns HTTP 200 with status `unavailable` without PostgreSQL |
+| Live Brave/LLM | Not performed; no provider credentials configured |
+| Review readiness | Blocked pending successful database-backed regressions; no production validation claimed |
+
+Docker's daemon was unavailable. The Python 3.11 fallback used `backend/requirements.txt`, `backend/requirements-enrichment.txt`, `backend/requirements-semantic.txt` and the Dockerfile's Torch 2.5.1 pin, with `SEMANTIC_WARMUP=0` to avoid loading absent model weights. Historical database tests require the existing populated Supplier Radar PostgreSQL instance; source data and model weights are not bundled in Git. These tests were run unchanged, and their environment failures were not hidden or converted to skips.
+
+Future quality evaluation should span several technology categories and audiences, verify full claim support and official ownership manually, and inspect required/unknown behavior. Procurement benchmark scores do not measure technology-solution quality.

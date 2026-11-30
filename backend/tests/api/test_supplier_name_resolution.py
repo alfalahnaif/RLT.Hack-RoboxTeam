@@ -27,3 +27,25 @@ def test_queue_deduplicates_pending_and_cools_down_failed_lookups():
     queue.mark_finished("7817306535", success=False)
     assert queue.enqueue(["7817306535"]) is False
     assert queue.pending_count == 0
+
+
+def test_name_only_update_does_not_change_existing_enrichment_state():
+    conn = Mock()
+    name = Sourced("Example", "https://egrul.nalog.ru/", SourceType.FNS_EGRUL, datetime.now(timezone.utc))
+    save_registry_name(conn, "7817306535", name)
+    update = conn.execute.call_args.args[0].split("DO UPDATE SET")[1]
+    assert "enrichment_status =" not in update
+    assert "last_enriched_at =" not in update
+
+
+def test_names_endpoint_handles_absent_database_and_rejects_non_ascii_inn(monkeypatch):
+    from fastapi.testclient import TestClient
+    from app.api.main import app
+
+    monkeypatch.setenv("SEMANTIC_WARMUP", "0")
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    with TestClient(app) as client:
+        response = client.post("/api/v1/supplier-search/names", json={"inns": ["7817306535"]})
+        assert response.status_code == 503
+        assert response.json()["detail"]["code"] == "HISTORICAL_DATA_UNAVAILABLE"
+        assert client.post("/api/v1/supplier-search/names", json={"inns": ["１２３４５６７８９０"]}).status_code == 422

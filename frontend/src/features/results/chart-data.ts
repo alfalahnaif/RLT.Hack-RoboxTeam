@@ -1,4 +1,4 @@
-/** Scores returned by both search APIs are fractions from 0 to 1. */
+/** Procurement match scores are 0–1 fractions; technology fit uses its separate 0–100 scale. */
 export function scoreBuckets(scores: (number | null | undefined)[]): number[] {
   const counts = [0, 0, 0, 0];
   for (const score of scores) {

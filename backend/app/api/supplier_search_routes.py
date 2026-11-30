@@ -62,8 +62,8 @@ def supplier_names(req: SupplierNamesRequest) -> SupplierNamesResponse:
     try:
         with psycopg.connect(database_url()) as conn:
             names = cached_names(conn, req.inns)
-    except psycopg.Error as e:
-        raise HTTPException(503, detail={"code": "HISTORICAL_DATA_UNAVAILABLE", "message": str(e)}) from e
+    except (psycopg.Error, RuntimeError) as e:
+        raise HTTPException(503, detail={"code": "HISTORICAL_DATA_UNAVAILABLE", "message": "Supplier name cache is unavailable"}) from e
     pending = name_resolution_queue.enqueue([inn for inn in req.inns if inn not in names])
     return SupplierNamesResponse(names=names, pending=pending)
 
