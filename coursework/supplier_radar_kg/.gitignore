@@ -1,0 +1,11 @@
+# Local/generated data
+task1/data/snapshot/*
+!task1/data/snapshot/.gitkeep
+
+# Generated graph artifacts may be reviewed before committing
+*.db
+*.dump
+
+# Secrets
+.env
+.env.*

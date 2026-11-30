@@ -1,0 +1,21 @@
+project:
+  owner: "Marwan M. Al-Falah"
+  task: 1
+  project_name: "Supplier Radar Knowledge Graph"
+
+source:
+  history_start: "2024-01-01"
+  history_end: "2025-12-31"
+
+subset:
+  okpd2_prefix: null
+  valid_supplier_inn_only: true
+  min_distinct_suppliers: 10
+  min_repeated_suppliers: 10
+
+top10:
+  primary_metric: "distinct_relevant_lots"
+  tie_breaker: "latest_relevant_publish_date"
+
+graph:
+  schema_version: "1.0"
