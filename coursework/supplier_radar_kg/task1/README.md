@@ -338,8 +338,9 @@ Focused tests cover synthetic adversarial cases and the actual committed subset,
 including its exact node/edge counts and graph hash. They need no PostgreSQL,
 external APIs or graph database.
 
-Stop after Gate 2. Neo4j import, queries, `04_checks.py`, `05_run_queries.py` and
-Task 2 remain unimplemented.
+Gate 2 itself stops at graph construction. The offline query and presentation
+deliverable below now answers Q1–Q3. Neo4j execution, `04_checks.py`,
+`05_run_queries.py` and Task 2 remain unimplemented.
 
 ## Task 1 graph entities
 
@@ -358,7 +359,7 @@ Task 2 remain unimplemented.
 
 `PARTICIPATED_IN` stores the structured `is_winner` value.
 
-## Planned Task 1 questions (later gate)
+## Task 1 questions (answered by the offline query deliverable)
 
 Q1. Which suppliers participated in or won procurements containing products from the selected OKPD2 category?
 
@@ -367,3 +368,29 @@ Q2. Which customers purchased products from the same OKPD2 branch, and which sup
 Q3. Which suppliers have repeated historical evidence of supplying products in the selected procurement category?
 
 The Top 10 suppliers produced from structured history will be frozen for Task 2.
+
+## Offline query deliverable and interactive defence catalogue
+
+The eight-chapter [Streamlit catalogue](demo/README.md) presents the committed graph,
+actual answers, source provenance, data-quality limits, code links and a six-minute
+English defence route. It never modifies the frozen Gate 1 or Gate 2 artifacts.
+
+```sh
+python -m pip install -r coursework/supplier_radar_kg/task1/demo/requirements.txt
+python coursework/supplier_radar_kg/task1/demo/query_engine.py
+streamlit run coursework/supplier_radar_kg/task1/demo/app.py
+python -m pytest -q coursework/supplier_radar_kg/task1/tests
+```
+
+The [query guide](queries/README.md) defines the original questions, counting rules,
+parameters and optional Neo4j import path. The verified execution uses graph CSVs,
+not Neo4j. Cypher equivalents are supplied but have **not been executed here**.
+[Saved actual results](results/query_summary.json) contain 2,887 Q1 suppliers,
+7,739 repeated Q2 supplier–customer–branch combinations involving 868 suppliers,
+and 1,783 Q3 suppliers with at least two distinct lots. These include the one
+retained flagged supplier; Gate 0's valid-INN-only figures differ by design.
+
+“Served” and “supplying” in the questions refer to observed lot-level history;
+the data does not prove fulfilment or supply of every item. The
+[manual verification worksheet](results/manual_verification_template.md) remains
+**not performed**. No Top 10 is frozen and no Task 2 work is started.

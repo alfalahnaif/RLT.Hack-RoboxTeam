@@ -1,0 +1,14 @@
+{
+  "counts_match_manifest": true,
+  "generation_determinism": "Gate 2 tests rebuild into temporary directories; see test_build_graph.py",
+  "graph_sha256": "34421f191566be599d1528769e434f3b583250cbed9265c23462a8862e9fe1e7",
+  "manifest_sha256": "8aa3b1ea87499ccd9ab014f0569269d0890cd6f54cc09aea66f2416f01737c83",
+  "manual_source_verification": "not performed",
+  "no_orphan_references": true,
+  "status": "passed",
+  "unique_edge_ids": true,
+  "unique_node_ids": true,
+  "unresolved_customers_excluded_from_published": true,
+  "valid_typed_endpoints": true,
+  "verified_payload_files": 11
+}

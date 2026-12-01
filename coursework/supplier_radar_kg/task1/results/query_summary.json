@@ -1,0 +1,34 @@
+{
+  "category": "26.20",
+  "cypher_execution": "not executed",
+  "engine": "verified committed graph CSV traversal",
+  "graph_manifest_sha256": "8aa3b1ea87499ccd9ab014f0569269d0890cd6f54cc09aea66f2416f01737c83",
+  "graph_sha256": "34421f191566be599d1528769e434f3b583250cbed9265c23462a8862e9fe1e7",
+  "manual_source_verification": "not performed",
+  "minimum_distinct_lots": {
+    "q1": 1,
+    "q2": 2,
+    "q3": 2
+  },
+  "ordering": "supplier INN, then stable identity; Q2 also customer INN and branch",
+  "queries": {
+    "q1": {
+      "distinct_suppliers": 2887,
+      "note": "Counts are evidence volume, not supplier rankings or delivery verification.",
+      "result_rows": 2887,
+      "sha256": "d5c0534b8c910c4bea181df4f200af9a3a581ab1e438ca7828d923b56b519646"
+    },
+    "q2": {
+      "distinct_suppliers": 868,
+      "note": "Counts are evidence volume, not supplier rankings or delivery verification.",
+      "result_rows": 7739,
+      "sha256": "a80d250405f2ce6e30474555953f7a0bd434da21dcdb45ab01673ad6038e64cb"
+    },
+    "q3": {
+      "distinct_suppliers": 1783,
+      "note": "Counts are evidence volume, not supplier rankings or delivery verification.",
+      "result_rows": 1783,
+      "sha256": "e53b4e89ab3fa2fd3d275e11f6f2be72f989aa08333e76c9d88bdde8b20764d3"
+    }
+  }
+}
