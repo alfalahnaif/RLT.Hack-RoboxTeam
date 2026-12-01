@@ -1,0 +1,324 @@
+{
+  "allowed_relationship_endpoints": {
+    "CLASSIFIED_AS": [
+      "ProcurementItem",
+      "OKPD2Category"
+    ],
+    "CONTAINS": [
+      "ProcurementLot",
+      "ProcurementItem"
+    ],
+    "PARTICIPATED_IN": [
+      "Supplier",
+      "ProcurementLot"
+    ],
+    "PUBLISHED": [
+      "Customer",
+      "ProcurementLot"
+    ]
+  },
+  "columns": {
+    "edges_classified_as.csv": [
+      "edge_id",
+      "relationship_type",
+      "source_id",
+      "source_type",
+      "target_id",
+      "target_type",
+      "lot_id",
+      "item_id",
+      "okpd2_code",
+      "okpd2_group",
+      "publish_date",
+      "source_sha256",
+      "source_row_no",
+      "source_ref",
+      "data_quality_flags"
+    ],
+    "edges_contains.csv": [
+      "edge_id",
+      "relationship_type",
+      "source_id",
+      "source_type",
+      "target_id",
+      "target_type",
+      "lot_id",
+      "item_id",
+      "line_no",
+      "publish_date",
+      "source_sha256",
+      "source_row_no",
+      "source_ref",
+      "data_quality_flags"
+    ],
+    "edges_participated_in.csv": [
+      "edge_id",
+      "relationship_type",
+      "source_id",
+      "source_type",
+      "target_id",
+      "target_type",
+      "id",
+      "lot_id",
+      "supplier_id",
+      "supplier_inn",
+      "supplier_kpp",
+      "is_winner",
+      "platform",
+      "publish_date",
+      "coverage_semantics",
+      "data_quality_flags",
+      "source_sha256",
+      "source_row_nos",
+      "source_refs"
+    ],
+    "edges_published.csv": [
+      "edge_id",
+      "relationship_type",
+      "source_id",
+      "source_type",
+      "target_id",
+      "target_type",
+      "lot_id",
+      "customer_inn",
+      "customer_kpp",
+      "customer_resolution",
+      "platform",
+      "publish_date",
+      "source_sha256",
+      "source_row_no",
+      "source_ref",
+      "data_quality_flags"
+    ],
+    "nodes_customers.csv": [
+      "node_id",
+      "node_type",
+      "customer_id",
+      "customer_inn",
+      "customer_kpps",
+      "data_quality_flags",
+      "source_refs"
+    ],
+    "nodes_okpd2_categories.csv": [
+      "node_id",
+      "node_type",
+      "category_id",
+      "okpd2_code",
+      "okpd2_group",
+      "is_scope_group"
+    ],
+    "nodes_procurement_items.csv": [
+      "node_id",
+      "node_type",
+      "item_id",
+      "lot_id",
+      "line_no",
+      "content_hash",
+      "product_name_raw",
+      "product_name_normalized",
+      "is_generic_type_name",
+      "okpd2_code_raw",
+      "okpd2_code",
+      "okpd2_depth",
+      "okpd2_section",
+      "okpd2_class",
+      "okpd2_subclass",
+      "okpd2_group",
+      "okpd2_subgroup",
+      "okpd2_kind",
+      "publish_date",
+      "data_quality_flags",
+      "source_sha256",
+      "source_row_no",
+      "source_ref"
+    ],
+    "nodes_procurement_lots.csv": [
+      "node_id",
+      "node_type",
+      "lot_id",
+      "id",
+      "procedure_id",
+      "publish_date",
+      "platform",
+      "subject",
+      "procedure_name_variant",
+      "start_price",
+      "reqnum",
+      "is_smp",
+      "customer_inn",
+      "customer_kpp",
+      "has_supplier_history",
+      "data_quality_flags",
+      "source_sha256",
+      "source_row_no",
+      "customer_id",
+      "customer_resolution",
+      "source_ref"
+    ],
+    "nodes_suppliers.csv": [
+      "node_id",
+      "node_type",
+      "supplier_id",
+      "inn",
+      "entity_type",
+      "inn_region_code",
+      "origin",
+      "first_seen_publish_date",
+      "data_quality_flags"
+    ]
+  },
+  "files": {
+    "README.md": {
+      "row_count": 48,
+      "sha256": "8904ee5575d9a00359403f6c9e56a08a60470cdb23134711c07100c4b0830fb3"
+    },
+    "edges_classified_as.csv": {
+      "row_count": 53517,
+      "sha256": "6325bc66da4ee9264141207c478640a4b952af71d754e44bdac5a688a94ff44b"
+    },
+    "edges_contains.csv": {
+      "row_count": 53517,
+      "sha256": "2a2168929bb747ec5617e0085ad0487b6e4b312afa12d22175abb615288097ff"
+    },
+    "edges_participated_in.csv": {
+      "row_count": 51685,
+      "sha256": "4b8f2a4bd80f2f1533669622e27f1206aad1c188fd080faff440c2461cc19739"
+    },
+    "edges_published.csv": {
+      "row_count": 19712,
+      "sha256": "7bad9d8b409a88ef1c5de05d345b3f4428018b49d8d716b759c6b7e7ce8ed2a5"
+    },
+    "graph_statistics.md": {
+      "row_count": 36,
+      "sha256": "8c31ac2cc836ebd6770d30fa58154501b14adfc15868a98ac88889c26ee791e1"
+    },
+    "nodes_customers.csv": {
+      "row_count": 2544,
+      "sha256": "455aa3e171a1d6d329b4f8c3d2e9685614c0aa3af7ba75665d185c8ab519bc56"
+    },
+    "nodes_okpd2_categories.csv": {
+      "row_count": 118,
+      "sha256": "dff5d7ef451312e1f4a2cb250741a2d04f0b14e66a1c37030502e2dca463dafb"
+    },
+    "nodes_procurement_items.csv": {
+      "row_count": 53517,
+      "sha256": "ef88ee5158c068420b58baf50e2a42124c253bf062868e158202f764b4db4225"
+    },
+    "nodes_procurement_lots.csv": {
+      "row_count": 19938,
+      "sha256": "2472a923cb3f81e775fd99fe3069b4e693b05099eaeb70c3b1fc87af52e2515e"
+    },
+    "nodes_suppliers.csv": {
+      "row_count": 2887,
+      "sha256": "67539fd9afa95c4e516e4b3279312af0c2963fc0ebeaf0baa23c561c1ca7e426"
+    }
+  },
+  "gate": 2,
+  "graph_format_version": "1.0.0",
+  "graph_sha256": "34421f191566be599d1528769e434f3b583250cbed9265c23462a8862e9fe1e7",
+  "history_window": {
+    "end_exclusive": "2026-01-01",
+    "end_inclusive": "2025-12-31",
+    "start": "2024-01-01"
+  },
+  "ingestion_deliveries": [
+    {
+      "delivery_id": "2afa7461-1008-53a2-ad9a-65d7e0cec227",
+      "items_sha256": "faca00b80a48c9cb5f81dccb32016f8dc4c236567b36dcc29823d82bf53aafda",
+      "normalization_version": "1.0.0",
+      "notices_sha256": "093516677eb01120c1a034f37428589dbfd85a22cb91af6dd03866042128aba4",
+      "status": "complete",
+      "suppliers_sha256": "e24ff84e63444a83bb36506382773f11dac076e08c72e9163c0bfa9e687bd51b"
+    }
+  ],
+  "input_commit": "3845787b59d79a45c622726b6b6c39e6c51904b7",
+  "known_data_quality_limitations": [
+    "Lot-level supplier history is not proof that a supplier supplied each matching item or fulfilled a delivery.",
+    "AIS_GZ records observed winners only; EM has observed winner/non-winner rows. Complete participant coverage is not established.",
+    "Invalid INNs remain flagged; recorded customer identifiers and checksum validity are not independent legal-identity verification. Missing customers remain unresolved.",
+    "Canonical history already collapses duplicate source relations; item duplicates remain. First-seen supplier dates can predate this subset.",
+    "Lot dates determine selection; denormalized item/history date mismatches are retained and counted, not silently repaired.",
+    "Source SHA-256 fingerprints identify ingestion deliveries, not the current content of every canonical database row. Reproduction requires preserving canonical data and normalization.",
+    "The manifest hashes every other output file. Its own whole-file hash cannot be embedded in itself; the CLI prints its SHA-256 separately. README row_count is text lines; manifest row_count is one JSON document."
+  ],
+  "manifest_self_hash": "Excluded; graph_sha256 covers the nine CSV payloads and input-manifest hash",
+  "normalization_version": "1.0.0",
+  "owner": "Marwan M. Al-Falah",
+  "selected_prefix": "26.20",
+  "statistics": {
+    "flagged_supplier_nodes": 1,
+    "isolated_nodes_by_type": {
+      "Customer": 0,
+      "OKPD2Category": 0,
+      "ProcurementItem": 0,
+      "ProcurementLot": 0,
+      "Supplier": 0
+    },
+    "node_counts": {
+      "Customer": 2544,
+      "OKPD2Category": 118,
+      "ProcurementItem": 53517,
+      "ProcurementLot": 19938,
+      "Supplier": 2887
+    },
+    "observed_nonwinner_relations": 33734,
+    "observed_winner_relations": 17951,
+    "relationship_counts": {
+      "CLASSIFIED_AS": 53517,
+      "CONTAINS": 53517,
+      "PARTICIPATED_IN": 51685,
+      "PUBLISHED": 19712
+    },
+    "total_nodes": 79004,
+    "total_relationships": 178431,
+    "unresolved_customer_lots": 226
+  },
+  "validation": {
+    "checks": [
+      "pinned_input_manifest",
+      "all_input_hashes_and_counts",
+      "node_identity_and_uniqueness",
+      "allowed_endpoint_types",
+      "no_orphan_references",
+      "exact_cardinalities",
+      "history_and_other_provenance",
+      "unresolved_customers",
+      "serialized_counts_hashes_and_sorting"
+    ],
+    "passed": true
+  },
+  "verified_inputs": {
+    "README.md": {
+      "row_count": 56,
+      "sha256": "c5ae609ccc74ac7376fc0ce1ad380a04110419e7bbf86835cf9a7369559798f8"
+    },
+    "customers.csv": {
+      "row_count": 2544,
+      "sha256": "84cc02ae03b65efcb96f524f667d246b86db34429cdf3266cfdbe6ff319e7863"
+    },
+    "items.csv": {
+      "row_count": 53517,
+      "sha256": "970d953cf01924000f85055385b1134943826e4d97e2444dc3f40d68dc679f30"
+    },
+    "lots.csv": {
+      "row_count": 19938,
+      "sha256": "763dfd79a5bf54c415ce9c4997833e4756f9af51db2a23809d8e21f058ab5c84"
+    },
+    "manifest.json": {
+      "row_count": 1,
+      "sha256": "46439e6d2c6a6b0cce55eefac63a1329c0309f7469b3bdf0b03b5e84128ab70b"
+    },
+    "okpd2_categories.csv": {
+      "row_count": 118,
+      "sha256": "af4a52b234f8e72ba7a513cd772c148a891153c1dc778bace027d29d54b4de5c"
+    },
+    "supplier_history.csv": {
+      "row_count": 51685,
+      "sha256": "b41ac06de49a4417cab348f5c0be7cf405fd8b6b0fe0a89370e6d3a135f71ed3"
+    },
+    "suppliers.csv": {
+      "row_count": 2887,
+      "sha256": "a9f5d39377db7208b414081e969d8678708a370a52c6fdcdfde45bc03b8934b8"
+    }
+  }
+}

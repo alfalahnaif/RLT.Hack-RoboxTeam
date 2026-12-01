@@ -256,9 +256,92 @@ tests use `GATE1_TEST_DATABASE_URL` and statement-local `VALUES` fixtures: no fu
 history, DDL, DML or persistent test tables are needed. Synthetic outputs stay in
 test temporary directories and never become `data/subset/` artifacts.
 
-Stop after Gate 1. `03_build_graph.py` and all later gates remain unimplemented.
+The Gate 1 exporter stops after structured export. The frozen real subset was
+published in commit `3845787b59d79a45c622726b6b6c39e6c51904b7`; Gate 2 reads those
+committed files without PostgreSQL or re-exporting them.
 
-## Planned graph entities
+## Gate 2 — deterministic local graph construction only
+
+Run from the repository root:
+
+```sh
+python3 coursework/supplier_radar_kg/task1/build/03_build_graph.py
+python3 -m pytest -q coursework/supplier_radar_kg/task1/tests/test_build_graph.py
+```
+
+The builder uses only the Python standard library. No database configuration or
+network access is needed. The default input is the frozen `data/subset/`, and
+output is `graph/`. `--input-dir` accepts a byte-identical mirror only;
+`--output-dir` can select another graph destination. Input/output overlap is
+rejected, and input files are never written.
+
+The manifest is pinned to SHA-256
+`46439e6d2c6a6b0cce55eefac63a1329c0309f7469b3bdf0b03b5e84128ab70b`
+from the frozen Gate 1 commit. This supplies the trust anchor for the manifest's
+own self-checksum exception. Verify all seven payload hashes and all eight file
+counts before graph construction; parse the retained verified bytes. A mismatch
+fails with exit code 2, before publishing a graph. There is no integrity-bypass
+CLI option. No query, enrichment, website, LLM, Brave or Task 2 input is used.
+
+### Mapping and provenance
+
+| Node type | Preserved ID | Source |
+|---|---|---|
+| Supplier | `supplier_id` | `suppliers.csv` |
+| Customer | `customer_id` | `customers.csv` |
+| ProcurementLot | canonical UUID `id`; retain source `lot_id` property | `lots.csv` |
+| ProcurementItem | `item_id` | `items.csv` |
+| OKPD2Category | committed `category_id`, exactly `okpd2:<code>` | `okpd2_categories.csv` |
+
+Each node retains every property column from its source CSV. Build only the four
+requested relationships: Customer PUBLISHED ProcurementLot, ProcurementLot
+CONTAINS ProcurementItem, ProcurementItem CLASSIFIED_AS OKPD2Category, and Supplier
+PARTICIPATED_IN ProcurementLot. Resolve source `lot_id` references through the
+committed canonical lot UUID; do not generate replacement node IDs.
+
+Use the existing history `id` as each PARTICIPATED_IN edge ID. Preserve every
+history column, including `is_winner`, `publish_date`, `platform`,
+`coverage_semantics`, supplier INN/KPP, `source_refs`, `source_sha256`,
+`source_row_nos` and quality flags. Other edge IDs are `edge:` plus the SHA-256 of
+compact UTF-8 JSON `[relationship_type, source_id, target_id]`. Their provenance
+comes directly from the corresponding item or lot. No supplier-to-item edges,
+category hierarchy edges, or fulfilled-delivery claims are inferred.
+
+Missing `customer_id` creates no PUBLISHED edge and no placeholder Customer.
+Flagged supplier nodes remain, as frozen in Gate 1. An exported group-category
+index node is retained even if no item references that code directly.
+
+### Artifacts and reproducibility
+
+Five node CSVs and four edge CSVs use explicit `node_id`/`node_type` or
+`edge_id`/`relationship_type`/typed endpoint columns. All original property cells
+retain Gate 1's null, backslash, JSON, date, boolean and Decimal representations.
+The generated graph README specifies the full portable import contract. This is
+an import-ready file representation; no Neo4j import is implemented.
+
+`graph_manifest.json` records verified input hashes, frozen source commit,
+schemas, counts, output hashes, validation results, source provenance and known
+limitations. `graph_statistics.md` provides counts and the graph hash. The graph
+hash is SHA-256 of compact sorted-key UTF-8 JSON containing the graph format
+version, input-manifest SHA, and each of the nine sorted CSV filenames with its
+SHA-256 and data-row count. Documentation and the manifest are outside that
+content hash, avoiding self-reference.
+
+Validate unique stable node/edge IDs, exact source coverage/cardinalities, allowed
+endpoint types, no orphan references, original properties/provenance, and
+unresolved-customer behavior. Reread staged CSVs and validate serialized counts,
+hashes and schemas before replacing a prior build. Sort by stable IDs and write
+UTF-8 with LF endings and no timestamps or host paths. Repeated builds from the
+same frozen input produce byte-identical files.
+
+Focused tests cover synthetic adversarial cases and the actual committed subset,
+including its exact node/edge counts and graph hash. They need no PostgreSQL,
+external APIs or graph database.
+
+Stop after Gate 2. Neo4j import, queries, `04_checks.py`, `05_run_queries.py` and
+Task 2 remain unimplemented.
+
+## Task 1 graph entities
 
 - Supplier
 - Customer
@@ -266,7 +349,7 @@ Stop after Gate 1. `03_build_graph.py` and all later gates remain unimplemented.
 - ProcurementItem
 - OKPD2Category
 
-## Planned relationships
+## Task 1 graph relationships
 
 - Customer -> PUBLISHED -> ProcurementLot
 - ProcurementLot -> CONTAINS -> ProcurementItem
@@ -275,7 +358,7 @@ Stop after Gate 1. `03_build_graph.py` and all later gates remain unimplemented.
 
 `PARTICIPATED_IN` stores the structured `is_winner` value.
 
-## Task 1 questions
+## Planned Task 1 questions (later gate)
 
 Q1. Which suppliers participated in or won procurements containing products from the selected OKPD2 category?
 
