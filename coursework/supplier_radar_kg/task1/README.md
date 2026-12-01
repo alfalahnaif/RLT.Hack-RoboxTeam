@@ -4,7 +4,14 @@ Task 1 builds the initial Knowledge Graph from structured Supplier Radar procure
 
 No website text, Brave Search, LLM extraction, or Task 2 evidence is used in this stage.
 
-## Gate 0 — implemented; category remains unfrozen
+## Gate 0 — implemented; selection approved after real-data profiling
+
+The owner has manually fixed **26.20** for Task 1 after the real canonical
+2024–2025 Gate 0 run: **19,938 lots**, **53,517 item rows**, **2,886 valid supplier
+INNs**, **1,782 repeated suppliers**, and **2,544 recorded customers**. These are
+user-confirmed Gate 0 reference figures, not measurements made by this checkout
+or hard-coded Gate 1 expectations. `config/subset.yaml` now records `"26.20"`.
+The Gate 0 profiler itself still only ranks candidates and never writes that file.
 
 `build/01_profile_subset.py` profiles the **existing canonical PostgreSQL tables**;
 it does not ingest organizer files, create a procurement model, or construct a graph.
@@ -122,15 +129,134 @@ python3 -m pytest -q coursework/supplier_radar_kg/task1/tests
 The default tests cover canonical INN validation, support boundaries, ranking and
 ties, repeatable output, server read-only/isolation enforcement, rollback, CLI
 errors and credential redaction, output generation, and leaving configuration
-unfrozen. PostgreSQL execution checks are optional: set
+unchanged. PostgreSQL execution checks are optional: set
 `GATE0_TEST_DATABASE_URL` and rerun the same command. They exercise the real
 candidate/quality SQL over statement-local `VALUES` fixtures, including date
 boundaries, multiple items/suppliers, mixed-category lots, invalid identities and
 zero-supplier groups. They use read-only transactions and execute **no DDL/DML**.
 Synthetic test fixtures never become historical profiling artifacts.
 
-Gate 0 stops here. The remaining build scripts and graph/Neo4j/Task 2 work are
-outside this implementation.
+The Gate 0 profiler stops at candidate reporting. Gate 1 is documented below;
+graph/Neo4j/Task 2 work remains outside the implemented gates.
+
+## Gate 1 — fixed structured export only
+
+`build/02_export_structured.py` exports the approved **26.20** subset into
+`data/subset/`. It creates no graph, Neo4j artifacts, supplier Top 10, enrichment,
+or Task 2 evidence. Production modules and database tables are unchanged.
+
+From the repository root on the machine with the existing populated database:
+
+```sh
+python3 -m pip install -r coursework/supplier_radar_kg/requirements-kg.txt
+# Set the same DATABASE_URL used by Supplier Radar securely in the environment.
+python3 coursework/supplier_radar_kg/task1/build/02_export_structured.py
+```
+
+The exporter uses the existing `app.shared.config.database_url`, does not load
+`.env` automatically, and does not print the DSN. Optional arguments are
+`--config PATH` and `--output-dir PATH`; changing the fixed prefix or 2024–2025
+window is rejected. Missing PostgreSQL/schema/provenance or invalid exports exit
+2 without publishing fabricated, partial or header-only outputs. An empty scope
+is rejected; successful files must come from a populated canonical snapshot.
+
+### Exact selection and identity rules
+
+- Read `public.procurement_lot`, `public.procurement_item`,
+  `public.supplier_history`, and `public.supplier`; read
+  `public.ingestion_delivery` only for source fingerprints/normalization. No raw
+  tables, catalogs, enrichment tables, websites or external sources are read.
+- Select lots using the **lot date** in `[2024-01-01, 2026-01-01)` and an `EXISTS`
+  matching item with exact `okpd2_group = '26.20'`, a non-null canonical code, and
+  neither `MISSING_OKPD2` nor `INVALID_OKPD2`. Export only those matching item rows;
+  an unrelated item in a mixed-category lot never enters `items.csv`. Validate
+  code/group consistency using the existing canonical OKPD2 normalizer. Preserve
+  separate identical item lines, canonical UUIDs and source provenance.
+- Export every selected lot once, preserving missing customer, subject, price,
+  supplier coverage and other canonical quality values. Preserve original numeric
+  precision, product names, raw codes and full flag arrays.
+- Export **all canonical history relations for those lots**, including winners,
+  non-winners and flagged supplier identifiers. Export exactly their referenced
+  canonical suppliers, with organizer origin; fail if canonical history points at
+  a non-organizer supplier or a different supplier INN. The existing config's
+  `valid_supplier_inn_only` remains Gate 0's valid-supplier support/counting policy;
+  it does not delete rows from this explicitly requested Gate 1 canonical-history
+  export. Future consumers must inspect retained flags rather than assume every
+  exported INN passed checksum validation.
+- Derive one customer row per recorded non-null/nonempty exact INN, including
+  flagged INNs. Use `uuid5(app.shared.ids.NAMESPACE, 'customer:inn:' + inn)`;
+  KPP never defines identity. Aggregate distinct sorted KPPs and customer-related
+  flags plus contributing lot/source references. Customer names are absent.
+  A lot with missing INN has null `customer_id` and
+  `UNRESOLVED_MISSING_INN`; no dummy customer is created.
+- Categories are the distinct canonical codes and group referenced by the
+  exported items, with stable `okpd2:<code>` keys and no invented taxonomy names.
+- Item/history publish dates and supplier first-seen dates remain canonical even
+  when different from the lot date or outside the selection window. Date drift
+  is counted in the manifest; it does not silently change the selection.
+
+The four canonical SELECTs and provenance SELECT are exact `SQL` constants in the
+exporter, copied into the manifest with parameters. They use no DDL, DML,
+migrations, database functions with side effects, or temporary tables. Connections
+set `default_transaction_read_only=on`, then begin **REPEATABLE READ READ ONLY**,
+verify server settings before data reads, and always `ROLLBACK`. Timeouts match
+Gate 0: connection 10 seconds, lock 5 seconds, statement 5 minutes. All four
+source projections and ingestion deliveries come from the same transaction.
+
+### Output and integrity
+
+| File | Contents |
+|---|---|
+| `lots.csv` | Canonical lots, derived customer reference/resolution, canonical source reference |
+| `items.csv` | In-scope canonical items and source reference |
+| `supplier_history.csv` | Canonical relations, all source row numbers and contract-shaped source references |
+| `suppliers.csv` | Referenced canonical supplier identities only |
+| `customers.csv` | Unique recorded customer INNs, deterministic IDs, KPP/flag aggregates and lot provenance |
+| `okpd2_categories.csv` | Referenced codes and group 26.20, without external labels |
+| `README.md` | Exact serialization, columns, rules, command and limitations |
+| `manifest.json` | Scope, counts, hashes, config fingerprint, exact SQL, table names, normalization, source delivery fingerprints, validation and limitations |
+
+CSV is UTF-8 without BOM, comma separated with LF record endings and standard
+quoting. Data-row counts exclude headers and use a CSV parser, so embedded
+newlines do not inflate counts. A null cell is `\N`; every non-null cell doubles
+literal backslashes, making null distinct from an actual `\N` string and from
+an empty string. Decode that layer first, then parse JSON array/object cells.
+Dates use ISO, booleans `true`/`false`, and prices use exact Decimal text, not
+floats. Rows use stable string ordering; derived sets are sorted.
+
+The manifest records counts for all eight outputs. README count is logical text
+lines; manifest count is one JSON document. SHA-256 covers all seven payload
+files. A file cannot embed its own whole-file hash, so the manifest explicitly
+excludes its own SHA and the CLI prints that digest separately. There are no
+volatile timestamps, host paths or credentials in the output. Same input
+snapshot, code and config yield byte-identical files.
+
+Before publication, reread the CSVs and check stable-ID uniqueness, lot/item scope,
+all foreign references, customer resolution, exact supplier/category/customer
+coverage, and actual counts/hashes against the manifest. Build all files in a
+sibling staging directory. Only after validation replace an earlier export;
+restore it if publication fails. Refuse directories containing unrelated files.
+
+Known limits remain: lot evidence is not item-level supply or fulfilled delivery;
+platform history coverage is incomplete; invalid identifiers and missing names
+are not repaired; delivery fingerprints do not replace a backup of canonical
+rows. No real Gate 1 export has been executed in this environment.
+
+### Gate 1 focused checks
+
+```sh
+python3 -m pytest -q coursework/supplier_radar_kg/task1/tests
+```
+
+Synthetic canonical fixtures test reference closure, null/empty/Unicode/Decimal
+round-trips, duplicate item retention, invalid INN preservation, deterministic
+reruns, manifest tampering, failure-safe publication, read-only snapshot guards,
+configuration errors and credential redaction. Optional real PostgreSQL execution
+tests use `GATE1_TEST_DATABASE_URL` and statement-local `VALUES` fixtures: no full
+history, DDL, DML or persistent test tables are needed. Synthetic outputs stay in
+test temporary directories and never become `data/subset/` artifacts.
+
+Stop after Gate 1. `03_build_graph.py` and all later gates remain unimplemented.
 
 ## Planned graph entities
 

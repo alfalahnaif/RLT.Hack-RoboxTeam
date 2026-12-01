@@ -8,7 +8,7 @@ source:
   history_end: "2025-12-31"
 
 subset:
-  okpd2_prefix: null
+  okpd2_prefix: "26.20"
   valid_supplier_inn_only: true
   min_distinct_suppliers: 10
   min_repeated_suppliers: 10

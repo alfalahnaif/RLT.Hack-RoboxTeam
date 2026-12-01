@@ -1,3 +1,4 @@
-# Gate 0 only; same PostgreSQL driver and test runner as backend/requirements.txt.
+# Gates 0–1 only; same PostgreSQL driver and test runner as backend/requirements.txt.
 psycopg[binary]==3.2.3
 pytest==8.3.4
+PyYAML==6.0.4
