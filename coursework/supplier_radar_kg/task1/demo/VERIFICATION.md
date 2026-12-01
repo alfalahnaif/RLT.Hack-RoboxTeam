@@ -14,7 +14,7 @@ Coverage includes graph integrity and counts, null/backslash/JSON parsing, disti
 
 `streamlit run coursework/supplier_radar_kg/task1/demo/app.py --server.headless true --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false` started successfully.
 
-`/_stcore/health` returned HTTP 200 with `ok`; `/` returned HTTP 200. Browser inspection confirmed the opening story, schema, actual Q1 answer, lot-level evidence and the Q2 answer of 7,739 combinations. No browser console errors were observed. Visual QA corrected text contrast for an inherited dark theme; typography, labels and bounded diagrams remain readable. Streamlit AppTest exercised all eight chapters, all questions and the empty-result state.
+`/_stcore/health` returned HTTP 200 with `ok`; `/` returned HTTP 200. Browser inspection confirmed the opening story, schema, actual Q1 answer, lot-level evidence and the Q2 answer of 7,739 combinations. No browser console errors were observed. Visual QA corrected text contrast for an inherited dark theme; typography, labels and bounded diagrams remain readable. Streamlit AppTest exercises all seven chapters, all questions and the empty-result state.
 
 ## Frozen artifacts and scope
 
@@ -88,3 +88,33 @@ All paths below are relative to Task 1. Existing empty Cypher placeholders were 
 - [results/query_summary.json](../results/query_summary.json)
 - [results/validation_report.json](../results/validation_report.json)
 - [tests/test_demo_queries.py](../tests/test_demo_queries.py)
+
+## Catalogue cleanup verification
+
+The catalogue now has seven sections, numbered 01–07, and opens on Welcome to Supplier Radar. The application contains only the project catalogue, data, schema, questions, evidence, reliability and reproducibility sections.
+
+### Focused tests
+
+`python -m pytest -q coursework/supplier_radar_kg/task1/tests`: **128 passed, 5 skipped in 27.04 seconds**. The skips remain the optional PostgreSQL checks. The application smoke test asserts the seven exact navigation labels, the default Welcome page and the absence of rehearsal controls on every page.
+
+### Streamlit sections
+
+Streamlit was restarted successfully. Both `/` and `/_stcore/health` returned HTTP 200. Browser inspection exercised all seven sections and confirmed that the existing typography, colours, schema and evidence diagrams remain intact. No browser console errors were observed.
+
+### Interface content
+
+The sidebar ends at 07. Timing, speaking instructions, preparation accordions and script downloads are absent. The unused content structure, import and quote-only style were removed. A source scan found no rehearsal references in application code or catalogue documentation.
+
+### Evidence and query preservation
+
+All 36 protected graph, frozen export, result, query and build files retain their pre-cleanup SHA-256 values. The three question definitions and all 44 code-catalogue entries and GitHub links are unchanged. The evidence-explorer and artifact-download functions are unchanged. Browser checks confirmed Q1 = 2,887 suppliers, Q2 = 7,739 combinations and Q3 = 1,783 suppliers, with supporting-lot selectors and source links available.
+
+### Files changed by this cleanup
+
+- [demo/app.py](../demo/app.py)
+- [demo/presentation_content.py](../demo/presentation_content.py)
+- [tests/test_demo_queries.py](../tests/test_demo_queries.py)
+- [demo/README.md](../demo/README.md)
+- [demo/requirements.txt](../demo/requirements.txt) — descriptive comment only; dependency versions are unchanged.
+- [demo/VERIFICATION.md](../demo/VERIFICATION.md)
+- [README.md](../README.md)

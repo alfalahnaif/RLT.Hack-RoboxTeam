@@ -16,7 +16,7 @@ if str(DEMO) not in sys.path:
 from data_loader import TASK, GRAPH, IntegrityError, display_frame, load_graph, snapshot_key
 from query_engine import QueryEngine, csv_bytes
 from visualizations import evidence_dot, schema_dot
-from presentation_content import (CHAPTERS, DEFENSE, GATES_01, LIMITATION, NODE_NOTES,
+from presentation_content import (CHAPTERS, GATES_01, LIMITATION, NODE_NOTES,
                                   QUESTIONS, REBUILD, RELATION_NOTES, catalogue, github_link)
 
 st.set_page_config(page_title="Supplier Radar · Task 1", page_icon="◈", layout="wide")
@@ -28,7 +28,6 @@ st.markdown('''<style>
 [data-testid="stHeader"] button, [data-testid="stHeader"] [data-testid="stIconMaterial"] {color:#182b49!important;}
 [data-testid="stAlertContainer"] {background:#e8f0ef!important;border:1px solid #cbdedb;}
 [data-testid="stAlertContainer"] * {color:#182b49;}
-[data-testid="stMain"] blockquote {background:#fff;border-left:3px solid #167d8d;padding:1rem;color:#182b49;}
 [data-testid="stMain"] [data-testid="stMarkdownContainer"],
 [data-testid="stMain"] [data-testid="stMetricLabel"],
 [data-testid="stMain"] [data-testid="stWidgetLabel"],
@@ -83,7 +82,7 @@ manifest, stats = graph.manifest, graph.manifest["statistics"]
 with st.sidebar:
     st.markdown("### ◈ Supplier Radar")
     st.caption("KNOWLEDGE GRAPH CATALOGUE\n\nMarwan M. Al-Falah · Task 1")
-    chapter = st.radio("Explore the catalogue", range(8), format_func=lambda i: f"{i + 1:02d}  {CHAPTERS[i]}", key="chapter")
+    chapter = st.radio("Explore the catalogue", range(len(CHAPTERS)), format_func=lambda i: f"{i + 1:02d}  {CHAPTERS[i]}", key="chapter")
     st.divider()
     st.caption(f"{manifest['history_window']['start'][:4]}–{manifest['history_window']['end_inclusive'][:4]} · OKPD2 {manifest['selected_prefix']}")
     st.caption(f"{stats['total_nodes']:,} nodes · {stats['total_relationships']:,} relationships")
@@ -153,7 +152,7 @@ if chapter == 0:
         st.write("The graph keeps those links explicit. Every answer can be opened and explained using the original identifiers and source references.")
     with right:
         st.graphviz_chart(schema_dot(), width="stretch")
-    st.info("Start with Chapter 2 to explore, or open Defense Mode for a six-minute presentation route.")
+    st.info("Start with Chapter 2 to explore the data, then follow the graph and its evidence.")
     st.caption(LIMITATION)
 
 elif chapter == 1:
@@ -296,31 +295,5 @@ elif chapter == 6:
     st.json(json.loads((TASK / "results/query_summary.json").read_text()))
     for name in ["q1", "q2", "q3"]:
         file_access(f"results/{name}_results.csv")
-
-else:
-    heading(7, "A six-minute route through the project, with simple words and evidence ready to open.")
-    total_seconds = sum(step["seconds"] for step in DEFENSE)
-    st.caption(f"Planned speaking time: {total_seconds // 60} minutes · 8 stops · use the sidebar to open each chapter")
-    index = st.selectbox("Presentation stop", range(8), format_func=lambda i: f"{i+1:02d} / {CHAPTERS[i]} · {DEFENSE[i]['seconds']} seconds", key="defense_stop")
-    step = DEFENSE[index]
-    st.progress((index + 1) / 8)
-    st.subheader("Show")
-    st.write(step["show"])
-    st.subheader("Say")
-    st.markdown("> " + step["say"])
-    st.subheader("Transition")
-    st.write(step["transition"])
-    st.subheader("Be ready to answer")
-    for question, answer in step["qa"]:
-        with st.expander(question, expanded=True):
-            st.write(answer)
-    with st.expander("All professor questions"):
-        for stop in DEFENSE:
-            for question, answer in stop["qa"]:
-                st.markdown(f"**{question}**  \n{answer}")
-    script = "# Supplier Radar — six-minute defense route\n\n" + "\n\n".join(
-        f"## {i+1}. {CHAPTERS[i]} ({s['seconds']} seconds)\n\nShow: {s['show']}\n\nSay: {s['say']}\n\nTransition: {s['transition']}\n\n" +
-        "\n\n".join(f"Q: {q}\n\nA: {a}" for q,a in s["qa"]) for i,s in enumerate(DEFENSE))
-    st.download_button("Download the complete defense script", script, file_name="defense_script.md", mime="text/markdown")
 
 st.markdown(f'<div class="footnote">Supplier Radar / Task 1 · Structured history only · Graph fingerprint {html.escape(manifest["graph_sha256"][:16])}…</div>', unsafe_allow_html=True)

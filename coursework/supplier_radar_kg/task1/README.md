@@ -338,7 +338,7 @@ Focused tests cover synthetic adversarial cases and the actual committed subset,
 including its exact node/edge counts and graph hash. They need no PostgreSQL,
 external APIs or graph database.
 
-Gate 2 itself stops at graph construction. The offline query and presentation
+Gate 2 itself stops at graph construction. The offline query and catalogue
 deliverable below now answers Q1–Q3. Neo4j execution, `04_checks.py`,
 `05_run_queries.py` and Task 2 remain unimplemented.
 
@@ -369,11 +369,11 @@ Q3. Which suppliers have repeated historical evidence of supplying products in t
 
 The Top 10 suppliers produced from structured history will be frozen for Task 2.
 
-## Offline query deliverable and interactive defence catalogue
+## Offline query deliverable and interactive project catalogue
 
-The eight-chapter [Streamlit catalogue](demo/README.md) presents the committed graph,
-actual answers, source provenance, data-quality limits, code links and a six-minute
-English defence route. It never modifies the frozen Gate 1 or Gate 2 artifacts.
+The seven-chapter [Streamlit catalogue](demo/README.md) presents the committed graph,
+actual answers, source provenance, data-quality limits and clickable code links.
+It never modifies the frozen Gate 1 or Gate 2 artifacts.
 
 ```sh
 python -m pip install -r coursework/supplier_radar_kg/task1/demo/requirements.txt

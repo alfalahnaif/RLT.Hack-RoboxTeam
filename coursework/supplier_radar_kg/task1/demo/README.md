@@ -1,6 +1,6 @@
 # Supplier Radar — Task 1 interactive catalogue
 
-A local, English-language Streamlit defence experience over the committed Gate 2 graph. Eight chapters cover the project story, data catalogue, schema, three answered questions, evidence, reliability, code and a six-minute presentation route.
+A local, English-language Streamlit project catalogue over the committed Gate 2 graph. Seven chapters cover the project story, data catalogue, schema, three answered questions, evidence, reliability and code.
 
 ## Run
 
@@ -32,7 +32,7 @@ Tests include adversarial fixtures, real graph integrity, byte-equivalent saved 
 - `data_loader.py`: pins the graph manifest, verifies every payload hash, checks schemas/counts/typed endpoints/IDs/coverage and parses the verified bytes. Gate 1 null `\N`, doubled literal backslashes and JSON cells are decoded in that order. IDs, dates and prices stay strings.
 - `query_engine.py`: follows actual CONTAINS, CLASSIFIED_AS, PARTICIPATED_IN and PUBLISHED endpoints; aggregates distinct lots before supplier/customer matching; writes deterministic CSV answers and a summary. No inferred supply edges.
 - `visualizations.py`: schema and bounded evidence paths, with at most three displayed item nodes. Full matching evidence is available below each diagram.
-- `presentation_content.py`: simple English narrative, repository links and the six-minute defence route.
+- `presentation_content.py`: simple English project narrative, schema notes and repository links.
 - `app.py`: cached verified graph/engine, navigation, filters, results and evidence inspection.
 - `neo4j_optional.py`: separately invoked Neo4j 5 import/equivalence runner. Never required or invoked by the application.
 
@@ -42,7 +42,7 @@ The resource cache changes when graph file names, modification times or sizes ch
 
 Q1 returns suppliers with relevant lot history, separating winning lots and non-winning canonical history records. Q2 returns supplier–customer–OKPD2-group combinations with at least two distinct lots by default. Q3 returns suppliers with at least two distinct relevant lots. Thresholds and category, supplier and customer filters are adjustable.
 
-Q2 keeps the README's original customer/supplier question and the defence's repeated-relationship phrasing. “Served” and “supplying” are question wording, not a finding of fulfilled delivery. Supplier history belongs to lots, not individual products. Category selection includes the selected code and its dot-delimited descendants, using actual category properties.
+Q2 keeps the README's original customer/supplier question and the repeated-relationship phrasing used in the catalogue. “Served” and “supplying” are question wording, not a finding of fulfilled delivery. Supplier history belongs to lots, not individual products. Category selection includes the selected code and its dot-delimited descendants, using actual category properties.
 
 The real CSV results contain 2,887 Q1 suppliers, 7,739 repeated Q2 combinations involving 868 suppliers, and 1,783 Q3 suppliers. These counts include the graph's retained flagged supplier; Gate 0's valid-INN-only counts are intentionally different. The interface reads counts from the current verified manifest and engine rather than hardcoding reference values.
 

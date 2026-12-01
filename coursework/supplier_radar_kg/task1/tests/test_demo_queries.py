@@ -175,11 +175,29 @@ def test_catalogue_links_only_existing_files():
 
 def test_app_every_chapter_and_query_controls():
     from streamlit.testing.v1 import AppTest
+    chapters = ["Welcome to Supplier Radar", "Explore the Data", "Understand the Knowledge Graph",
+                "Three Questions, Three Answers", "Follow the Evidence", "Data Quality and Reliability",
+                "Code Catalogue and Reproducibility"]
     app = AppTest.from_file(str(TASK / "demo/app.py"), default_timeout=120).run()
     assert not app.exception
-    for chapter in range(1,8):
-        app.sidebar.radio[0].set_value(chapter).run()
+    assert app.sidebar.radio[0].options == [f"{i + 1:02d}  {title}" for i, title in enumerate(chapters)]
+    assert app.sidebar.radio[0].value == 0
+    assert app.title[0].value == chapters[0]
+    for chapter, title in enumerate(chapters):
+        if chapter:
+            app.sidebar.radio[0].set_value(chapter).run()
         assert not app.exception, f"Chapter {chapter + 1}: {app.exception}"
+        assert app.title[0].value == title
+        visible_text = "\n".join(str(element.value) for kind in
+            ["title", "header", "subheader", "markdown", "caption", "info", "warning", "code"]
+            for element in app.get(kind))
+        labels = "\n".join(element.label for kind in ["radio", "selectbox", "expander", "download_button"]
+                           for element in app.get(kind))
+        for removed_text in ["Defense Mode", "Planned speaking time", "Presentation stop", "Be ready to answer",
+                             "All professor questions", "Download the complete defense script", "defense_script.md"]:
+            assert removed_text not in visible_text + labels
+        assert not {"Show", "Say", "Transition"} & {element.value for element in app.subheader}
+        assert not app.get("progress")
     app.sidebar.radio[0].set_value(3).run()
     for query in ["Q1", "Q2", "Q3"]:
         app.radio(key="question").set_value(query).run()

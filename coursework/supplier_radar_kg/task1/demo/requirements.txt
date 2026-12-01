@@ -1,4 +1,4 @@
-# Isolated presentation dependencies. Production requirements are unchanged.
+# Isolated catalogue dependencies. Production requirements are unchanged.
 streamlit==1.67.0
 pandas==2.3.3
 graphviz==0.21
