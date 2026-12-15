@@ -1,0 +1,7 @@
+pymorphy3
+rapidfuzz
+scikit-learn
+PyYAML
+numpy
+torch
+sentence-transformers

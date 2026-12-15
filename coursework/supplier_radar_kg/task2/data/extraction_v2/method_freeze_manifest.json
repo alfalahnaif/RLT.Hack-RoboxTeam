@@ -1,0 +1,27 @@
+{
+  "code_sha256": {
+    "linking_v2.py": "e9b3f2f089eb71325fcb277a616eb593f61839e642bb24926005a3d5ab728468",
+    "relations_lib.py": "5a9b49ff2fe7b454691be25e6b312133f55253c0b7bd43866cb19c7b9593883d",
+    "semantic_encoder.py": "25cab6a558f40daa999728e1b7bac3fcf91b5914ee4f6d0cc740ef6dececd8e2",
+    "taxonomy_v2.py": "57e02c2f3d3cd046b8e4a20d3430e7aa3b73019114a00e02fd5afa6bcb467633"
+  },
+  "config_sha256": "540fb51b81b214225f036e92e40f2098b51d3ffdb630f2e213747106be77801a",
+  "development_sha256": "ab9b628c9d640dee1eb7bfca535b068928965017de2ba2cfa2d7cef586686f2d",
+  "device": "cpu",
+  "dimension": 384,
+  "evaluation_sha256": "9008569e9dc4cc67d557e0b8fbf812219f7dd0770b02e3d00c7eaa38954f0d1e",
+  "gate": "6B",
+  "gate6_outputs_unchanged": true,
+  "held_out_used_for_tuning": false,
+  "linking": {
+    "fuzzy_accept": 90,
+    "fuzzy_algorithm": "rapidfuzz.fuzz.token_set_ratio",
+    "fuzzy_margin": 8,
+    "semantic_accept": 0.78,
+    "semantic_margin": 0.03,
+    "tfidf_accept": 0.45
+  },
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "semantic_executed": true
+}

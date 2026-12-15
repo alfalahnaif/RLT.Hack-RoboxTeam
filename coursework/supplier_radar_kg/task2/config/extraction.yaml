@@ -1,0 +1,19 @@
+# Gate 6 extraction. Thresholds were chosen before held-out passages were scored.
+gate: 6
+target_okpd2: "26.20"
+methods:
+  baseline: "rules-exact-v1"
+  improved: "morphology-fuzzy-context-v1"
+  embedding_model: "intfloat/multilingual-e5-small"
+linking:
+  fuzzy_algorithm: "rapidfuzz.fuzz.token_set_ratio"
+  fuzzy_accept: 90
+  fuzzy_margin: 8
+  tfidf_accept: 0.45
+  tfidf_margin: 0.08
+  semantic_accept: 0.82
+  semantic_margin: 0.04
+roles:
+  manufacturer_requires_explicit_production: true
+  refill_is_not_manufacturing: true
+  catalogue_is_not_stock: true

@@ -1,0 +1,34 @@
+{
+  "baseline": "rules-exact-v1",
+  "config_sha256": "2b913e1ab3fef72c6f2c3a8918d1bcc5c1a5c4d1fb994ad4a97b0433fbe84d50",
+  "dependency_versions": {
+    "pymorphy3": "2.0.6",
+    "rapidfuzz": "3.14.7",
+    "scikit-learn": "1.8.0"
+  },
+  "development_passages": 86,
+  "development_sha256": "ab9b628c9d640dee1eb7bfca535b068928965017de2ba2cfa2d7cef586686f2d",
+  "embedding_blocker": "sentence_transformers is not installed; multilingual-e5-small was not executed",
+  "embedding_executed": false,
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "evaluation_passages": 87,
+  "evaluation_sha256": "9008569e9dc4cc67d557e0b8fbf812219f7dd0770b02e3d00c7eaa38954f0d1e",
+  "extraction_code_sha256": "b3f587ae50c982557f2b9debd3e8bd1729863fa5c5df05fa47c9aeca8bf8f3be",
+  "gate": 6,
+  "held_out_used_for_tuning": false,
+  "improved": "morphology-fuzzy-context-v1",
+  "linking": {
+    "fuzzy_accept": 90,
+    "fuzzy_algorithm": "rapidfuzz.fuzz.token_set_ratio",
+    "fuzzy_margin": 8,
+    "semantic_accept": 0.82,
+    "semantic_margin": 0.04,
+    "tfidf_accept": 0.45,
+    "tfidf_margin": 0.08
+  },
+  "linking_code_sha256": "df867e0bca7e512ac36c5c88e33457c47c81e726393c66cb54d2c844dc644c62",
+  "pymorphy3": true,
+  "rapidfuzz": true,
+  "taxonomy_codes": 111,
+  "taxonomy_sha256": "716b43347a2194ca1151eec29b24ef9c8a46320dfbbbe4eb1545243461873589"
+}

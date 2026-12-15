@@ -1,0 +1,23 @@
+# Gate 6B. Thresholds apply to development passages only.
+# The Gate 6 configuration is left unchanged.
+gate: 6B
+target_okpd2: "26.20"
+model:
+  id: "intfloat/multilingual-e5-small"
+  revision: "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  dimension: 384
+  device: "cpu"
+  query_prefix: "query: "
+  passage_prefix: "passage: "
+  normalized: true
+linking:
+  fuzzy_algorithm: "rapidfuzz.fuzz.token_set_ratio"
+  fuzzy_accept: 90
+  fuzzy_margin: 8
+  tfidf_accept: 0.45
+  semantic_accept: 0.78
+  semantic_margin: 0.03
+resources:
+  official: "category title and parent titles"
+  historical: "procurement item phrases stored on the category index"
+  historical_is_not_an_official_note: true

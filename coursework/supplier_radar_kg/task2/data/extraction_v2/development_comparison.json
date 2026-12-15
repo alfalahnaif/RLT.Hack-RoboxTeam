@@ -1,0 +1,34 @@
+{
+  "baseline": {
+    "ambiguous": 19,
+    "inferred": 0,
+    "links": 28,
+    "unresolved": 9
+  },
+  "development_passages": 86,
+  "evaluation_passages_reserved": 87,
+  "held_out_generated": true,
+  "holdout_product_claims": 31,
+  "model": {
+    "device": "cpu",
+    "dimension": 384,
+    "executed": true,
+    "model": "intfloat/multilingual-e5-small",
+    "norm": 1.0,
+    "prefix": "query: ",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "texts": 1
+  },
+  "morphology": {
+    "ambiguous": 27,
+    "inferred": 1,
+    "links": 28,
+    "unresolved": 0
+  },
+  "transformer": {
+    "ambiguous": 27,
+    "inferred": 1,
+    "links": 28,
+    "unresolved": 0
+  }
+}

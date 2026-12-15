@@ -98,3 +98,40 @@ python3 -m pytest -q coursework/supplier_radar_kg/task1/tests coursework/supplie
 ```
 
 `10` collects pages only from websites the review accepted. Registry pages stay in the identity record and are not corpus evidence for Q4 or Q5. Passage text is the original Russian from one page. The annotation file leaves the human fields blank. The development and evaluation split can contain the same companies, so it is not a test of unseen suppliers.
+
+## Gate 6 — extraction and entity linking
+
+Gate 6 reads the verified corpus and writes evidence-backed claims. It does not change the Task 1 graph, answer Q4 or Q5, or fill the human annotation fields.
+
+Rules and thresholds come from `config/extraction.yaml`. The baseline uses exact expressions. The improved method adds pymorphy3 lemmas and RapidFuzz scores, and it keeps the original Russian span. A role is rejected when the same window is a negation, a refill or repair service, or a third-party manufacturer. An OKPD2 code is an inferred link to a code that exists in the frozen 26.20 graph and the official index. A cartridge mention stays unresolved because no 26.20 name states that word. Cosine similarity from TF-IDF is recorded separately and is not a probability.
+
+`intfloat/multilingual-e5-small` was not executed. `sentence_transformers` is not installed, and the manifest records that blocker. Morphology and fuzzy scores are not a substitute for that model.
+
+Development passages are the only passages used to adjust rules. `evaluation/method_freeze_manifest.json` is written before the locked held-out files. Those held-out files are not an accuracy result.
+
+```sh
+python3 coursework/supplier_radar_kg/task2/build/11_extract_baseline.py
+python3 coursework/supplier_radar_kg/task2/build/12_extract_improved.py
+python3 coursework/supplier_radar_kg/task2/build/13_link_entities.py
+python3 -m pytest -q coursework/supplier_radar_kg/task1/tests coursework/supplier_radar_kg/task2/tests
+```
+
+Packages for this gate are listed in `requirements-extraction.txt`. The extraction does not use PostgreSQL.
+
+## Gate 6B — Transformer linking
+
+Gate 6B leaves `data/extraction/` and `evaluation/method_freeze_manifest.json` as the Gate 6 record. The new run is `data/extraction_v2/`. It uses the same verified passages and the same development split.
+
+The encoder is the pinned `intfloat/multilingual-e5-small` revision `614241f622f53c4eeff9890bdc4f31cfecc418b3` from `backend/semantic_model.lock.json`. Queries use `query: ` and taxonomy texts use `passage: `. Vectors are L2-normalized 384-dimensional cosine scores on CPU. Weights stay in `coursework/supplier_radar_kg/task2/.cache/`, which is gitignored.
+
+Official category titles and historical procurement phrases are stored separately. The seed index does not contain official inclusion or exclusion notes, so a cartridge is not assigned to `26.20.40.120` merely because that code’s historical phrases contain the word. A code is accepted only with lexical support, a cosine of at least 0.78, and a margin of at least 0.03 over the next eligible code. TF-IDF is recorded and is not an acceptance score.
+
+```sh
+python3 -m venv coursework/supplier_radar_kg/task2/.venv
+coursework/supplier_radar_kg/task2/.venv/bin/pip install -r coursework/supplier_radar_kg/task2/requirements-extraction.txt
+HF_HUB_OFFLINE=1 coursework/supplier_radar_kg/task2/.venv/bin/python coursework/supplier_radar_kg/task2/build/14_run_extraction_v2.py
+HF_HUB_OFFLINE=1 coursework/supplier_radar_kg/task2/.venv/bin/python coursework/supplier_radar_kg/task2/build/14_run_extraction_v2.py --holdout
+python3 -m pytest -q coursework/supplier_radar_kg/task1/tests coursework/supplier_radar_kg/task2/tests
+```
+
+The first command writes the development comparison. `--holdout` writes locked predictions after the freeze file and does not change thresholds. `RUN_E5=1` runs the model smoke test.

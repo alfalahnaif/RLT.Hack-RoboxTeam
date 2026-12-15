@@ -1,0 +1,11 @@
+{
+  "graph_codes_path": "coursework/supplier_radar_kg/task1/graph/nodes_okpd2_categories.csv",
+  "graph_codes_sha256": "dff5d7ef451312e1f4a2cb250741a2d04f0b14e66a1c37030502e2dca463dafb",
+  "historical_phrases_are_official_notes": false,
+  "index_path": "data/seed/okpd2_category_index.json",
+  "index_sha256": "bbbfdf7102dda6de12c555a95a96454b7fbd6dfe16af41ac0bdd6a3198145978",
+  "linked_codes": 111,
+  "note": "The seed index stores official titles and observed procurement phrases. It does not store OKPD2 inclusion or exclusion notes.",
+  "official_explanatory_notes_in_index": false,
+  "official_subset_sha256": "f5901024408b75e5b6422ee377f35e8e4872b523e42f2f871fe5a428506fe7c6"
+}

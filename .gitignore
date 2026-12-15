@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 .env
 .pytest_cache/
+coursework/supplier_radar_kg/task2/.venv/
+coursework/supplier_radar_kg/task2/.cache/
+coursework/supplier_radar_kg/task2/data/extraction_v2/cache/
