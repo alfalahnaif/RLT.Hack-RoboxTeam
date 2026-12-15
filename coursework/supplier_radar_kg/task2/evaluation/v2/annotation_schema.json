@@ -1,0 +1,49 @@
+{
+  "status_values": ["unannotated", "completed"],
+  "fact_states": ["positive", "ambiguous", "out_of_scope", "no_relevant_fact"],
+  "role_labels": ["MANUFACTURER", "DISTRIBUTOR", "GENERAL_SUPPLIER"],
+  "relations": [
+    "SELLS_PRODUCT",
+    "SUPPLIES_PRODUCT",
+    "OFFERS_PRODUCT",
+    "MANUFACTURES_PRODUCT",
+    "DISTRIBUTES_PRODUCT",
+    "SERVICES_PRODUCT",
+    "REFILLS_PRODUCT",
+    "MENTIONS_PRODUCT"
+  ],
+  "passage_fields": [
+    "passage_id",
+    "supplier_node_id",
+    "inn",
+    "source_url",
+    "page_title",
+    "russian_text",
+    "annotation_status",
+    "annotator",
+    "annotation_date",
+    "reviewer_notes",
+    "facts"
+  ],
+  "fact_fields": [
+    "span",
+    "start",
+    "end",
+    "fact_type",
+    "role_label",
+    "normalized_concept",
+    "relation",
+    "supplier_node_id",
+    "okpd2_code",
+    "evidence_state",
+    "uncertainty"
+  ],
+  "rules": [
+    "A blank field is not a negative label.",
+    "annotation_status completed with an empty facts list means the passage was reviewed and contains no relevant fact.",
+    "annotation_status unannotated means the passage has not been judged.",
+    "UNRESOLVED is an abstention. It is not a positive role label.",
+    "An OKPD2 code is recorded only when the annotator is confident. A broader code is not rewritten as a leaf code.",
+    "This package must not contain model predictions, scores, predicted categories, acceptance decisions, or keyword-relevance flags."
+  ]
+}

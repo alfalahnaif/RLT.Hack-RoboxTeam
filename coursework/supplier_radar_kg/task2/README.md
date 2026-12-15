@@ -149,3 +149,14 @@ HF_HUB_OFFLINE=1 coursework/supplier_radar_kg/task2/.venv/bin/python coursework/
 python3 coursework/supplier_radar_kg/task2/build/16_run_enriched_queries.py
 python3 -m pytest -q coursework/supplier_radar_kg/task1/tests coursework/supplier_radar_kg/task2/tests
 ```
+
+## Gate 8A — blinded evaluation package
+
+Gate 8A freezes held-out predictions for the existing baseline, morphology, and E5 methods. It writes them under `evaluation/v2/` and does not replace the Gate 6B held-out files. The annotation sheets contain the passage text and source URL only. Scientific scores stay `AWAITING_HUMAN_ANNOTATION` until a person completes those sheets. Neo4j was not running, so the saved Cypher queries remain unexecuted.
+
+```sh
+HF_HUB_OFFLINE=1 coursework/supplier_radar_kg/task2/.venv/bin/python coursework/supplier_radar_kg/task2/build/17_prepare_evaluation.py
+python3 coursework/supplier_radar_kg/task2/build/18_validate_annotations.py
+python3 coursework/supplier_radar_kg/task2/build/19_score_evaluation.py
+python3 coursework/supplier_radar_kg/task2/build/20_analyze_results.py
+```

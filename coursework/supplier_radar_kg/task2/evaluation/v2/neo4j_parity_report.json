@@ -1,0 +1,6 @@
+{
+  "neo4j_available": false,
+  "cypher_executed": false,
+  "python_q1_q3_previously_matched_frozen_files": true,
+  "note": "cypher-shell and neo4j were not available. Cypher execution was not claimed."
+}

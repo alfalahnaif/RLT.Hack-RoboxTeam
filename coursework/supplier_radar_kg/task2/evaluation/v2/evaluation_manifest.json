@@ -1,0 +1,49 @@
+{
+  "code_sha256": {
+    "build/14_run_extraction_v2.py": "0ad598c7f5179473c08763e669b8b3aa03fb26c3485faef3e7a02a88a31e7404",
+    "build/extraction_lib.py": "b3f587ae50c982557f2b9debd3e8bd1729863fa5c5df05fa47c9aeca8bf8f3be",
+    "build/linking_v2.py": "e9b3f2f089eb71325fcb277a616eb593f61839e642bb24926005a3d5ab728468",
+    "build/relations_lib.py": "5a9b49ff2fe7b454691be25e6b312133f55253c0b7bd43866cb19c7b9593883d",
+    "build/semantic_encoder.py": "25cab6a558f40daa999728e1b7bac3fcf91b5914ee4f6d0cc740ef6dececd8e2",
+    "build/taxonomy_v2.py": "57e02c2f3d3cd046b8e4a20d3430e7aa3b73019114a00e02fd5afa6bcb467633",
+    "config/extraction_v2.yaml": "540fb51b81b214225f036e92e40f2098b51d3ffdb630f2e213747106be77801a"
+  },
+  "gate": "8A",
+  "graph_audit": {
+    "accepted_category_edges": 1,
+    "accepted_category_edges_are_inferred_mentions": true,
+    "missing_claim_ids": [],
+    "shared_product_edges_keep_supplier": true,
+    "shared_role_edges_keep_supplier": true,
+    "supplier_mismatches": [],
+    "support_edges": 68,
+    "support_targets_match_claim_nodes": true
+  },
+  "held_out_passages": 87,
+  "locked_held_out_unchanged": true,
+  "method_c_agreement": {
+    "fresh_products": 31,
+    "link_keys_match": true,
+    "link_only_fresh": 0,
+    "link_only_locked": 0,
+    "locked_products": 31,
+    "product_keys_match": true,
+    "product_only_fresh": 0,
+    "product_only_locked": 0,
+    "scoring_blocked_by_discrepancy": false
+  },
+  "methods": [
+    "baseline",
+    "morphology",
+    "transformer"
+  ],
+  "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "neo4j_executed": false,
+  "prediction_sha256": {
+    "predictions_method_a.jsonl": "774d8d5826dcb90c60581d0879eccadc2323da4620a5cb95f05a91e01c653b64",
+    "predictions_method_b.jsonl": "21c3c984a3bdefd8b31769c02d7b2e46cb64e6409005ff783dc054974aeb8636",
+    "predictions_method_c.jsonl": "e5f49d9de0441b4232ec32428c81aaf0dfb8a956f41596c91c5899131e2ec764"
+  },
+  "scoring_allowed": false,
+  "status": "AWAITING_HUMAN_ANNOTATION"
+}
