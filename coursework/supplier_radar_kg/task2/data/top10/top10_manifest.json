@@ -1,0 +1,153 @@
+{
+  "category": "26.20",
+  "eligible_supplier_count": 2886,
+  "evidence_supplier_count": 2887,
+  "excluded_invalid_inn_count": 1,
+  "excluded_invalid_inns": [
+    {
+      "data_quality_flags": [
+        "INVALID_INN_CHECKSUM"
+      ],
+      "inn": "7817120232",
+      "supplier_node_id": "e38b5115-46f7-528e-a67e-ba35955a9e26"
+    }
+  ],
+  "gate": 3,
+  "gate1_input_commit": "3845787b59d79a45c622726b6b6c39e6c51904b7",
+  "graph_build_commit": "653a210be3ffed2127d4c7cfa74fe6a7a2f8f2f3",
+  "history_window": {
+    "end_exclusive": "2026-01-01",
+    "end_inclusive": "2025-12-31",
+    "start": "2024-01-01"
+  },
+  "known_limitations": [
+    "Distinct lot participation is not proof that the supplier delivered every item in the lot.",
+    "AIS_GZ records observed winners only; EM records observed winners and non-winners. Coverage is incomplete.",
+    "A valid INN checksum is not independent legal-identity or registry verification.",
+    "Latest date is the lot publication date retained by the Task 1 engine, not a denormalized history or item date.",
+    "Winning and non-winning counts are disclosed for audit and are not ranking features. Product-row counts are neither a rank input nor an output column.",
+    "This gate stops before any website discovery or external evidence collection."
+  ],
+  "normalization_version": "1.0.0",
+  "output": {
+    "encoding": "UTF-8, no BOM, LF line endings",
+    "filename": "top10_suppliers.csv",
+    "row_count": 10,
+    "sha256": "437722abb1fd271af1d2410dccaf9abc0c2af3610b631fa15f93f80bdb7d4d56"
+  },
+  "output_sha256": "437722abb1fd271af1d2410dccaf9abc0c2af3610b631fa15f93f80bdb7d4d56",
+  "owner": "Marwan M. Al-Falah",
+  "reproducibility": {
+    "command": "python3 coursework/supplier_radar_kg/task2/build/04_select_top10.py",
+    "deterministic": "Equal verified graph bytes produce byte-identical CSV and manifest. No timestamps, host paths, or random ordering are written.",
+    "inputs": "Hash-verified Task 1 graph CSVs only. Saved Q1–Q3 result files are not ranking inputs.",
+    "network": "none",
+    "search_and_language_models": "not used",
+    "self_hash": "The manifest records the CSV SHA-256. It does not embed its own file hash.",
+    "website_evidence": "not used"
+  },
+  "sample_size": 10,
+  "selected_suppliers": [
+    {
+      "distinct_relevant_lot_count": 2950,
+      "inn": "780519522471",
+      "latest_relevant_procurement_date": "2025-12-30",
+      "rank": 1,
+      "supplier_node_id": "05374052-ebc0-5724-aeaf-387f9933e321"
+    },
+    {
+      "distinct_relevant_lot_count": 2901,
+      "inn": "780435345748",
+      "latest_relevant_procurement_date": "2025-12-30",
+      "rank": 2,
+      "supplier_node_id": "a60a4dda-6def-59c1-a1c0-8750a2949967"
+    },
+    {
+      "distinct_relevant_lot_count": 2304,
+      "inn": "7811726371",
+      "latest_relevant_procurement_date": "2025-12-30",
+      "rank": 3,
+      "supplier_node_id": "6197119b-1822-575c-8ca0-c2ee3e75dcc8"
+    },
+    {
+      "distinct_relevant_lot_count": 2239,
+      "inn": "7813645960",
+      "latest_relevant_procurement_date": "2025-12-30",
+      "rank": 4,
+      "supplier_node_id": "db89aef9-9440-58f4-b8cd-aebbf427d77c"
+    },
+    {
+      "distinct_relevant_lot_count": 1690,
+      "inn": "784301615206",
+      "latest_relevant_procurement_date": "2025-12-30",
+      "rank": 5,
+      "supplier_node_id": "a4fb2d57-f673-5540-989e-2ee27949155b"
+    },
+    {
+      "distinct_relevant_lot_count": 1424,
+      "inn": "7806603021",
+      "latest_relevant_procurement_date": "2025-12-30",
+      "rank": 6,
+      "supplier_node_id": "ce27623e-e136-5490-ba88-f683fa7e318f"
+    },
+    {
+      "distinct_relevant_lot_count": 1102,
+      "inn": "7811756312",
+      "latest_relevant_procurement_date": "2025-12-30",
+      "rank": 7,
+      "supplier_node_id": "6b72174e-139d-5e49-ac48-334148b1d51b"
+    },
+    {
+      "distinct_relevant_lot_count": 977,
+      "inn": "7802693360",
+      "latest_relevant_procurement_date": "2025-12-26",
+      "rank": 8,
+      "supplier_node_id": "5868871f-daba-512b-9461-06047a3e1de1"
+    },
+    {
+      "distinct_relevant_lot_count": 876,
+      "inn": "7806301091",
+      "latest_relevant_procurement_date": "2025-12-25",
+      "rank": 9,
+      "supplier_node_id": "1efcf4ac-c05f-5be6-8bdd-dd3ce8af27fe"
+    },
+    {
+      "distinct_relevant_lot_count": 802,
+      "inn": "7804340539",
+      "latest_relevant_procurement_date": "2025-12-24",
+      "rank": 10,
+      "supplier_node_id": "3dfd4ad7-88c5-5df3-80de-64e9f4c448ce"
+    }
+  ],
+  "selection_criteria": {
+    "excluded_from_ranking_inputs": [
+      "website availability",
+      "product-row count",
+      "external evidence",
+      "search APIs",
+      "language models",
+      "vector indexes"
+    ],
+    "identity": "Keep a supplier only when app.shared.normalize.normalize_inn accepts the preserved INN string, the supplier flags do not contain INVALID_INN_FORMAT or INVALID_INN_CHECKSUM, origin is ORGANIZER_DATA, and every history edge for that supplier repeats the same INN without those flags.",
+    "population": "Suppliers returned by Task 1 QueryEngine.suppliers_by_category('26.20').",
+    "primary_metric": "distinct_relevant_lot_count descending. A lot counts once even when it contains many category items or history rows.",
+    "reported_but_not_used_for_rank": [
+      "winning_lot_count",
+      "nonwinning_record_count",
+      "supporting lot IDs",
+      "relevant OKPD2 codes"
+    ],
+    "tie_breakers": [
+      "latest_relevant_procurement_date descending, using ProcurementLot.publish_date values already aggregated by the query engine",
+      "INN ascending as a digit string; this is the final tie-break"
+    ]
+  },
+  "source_commit": "627660c81c6fb32668eea67515ec72342373d8ad",
+  "source_graph_manifest_sha256": "8aa3b1ea87499ccd9ab014f0569269d0890cd6f54cc09aea66f2416f01737c83",
+  "source_graph_sha256": "34421f191566be599d1528769e434f3b583250cbed9265c23462a8862e9fe1e7",
+  "task": 2,
+  "task1_code_sha256": {
+    "data_loader.py": "ea4f0651781a54aa26b33e31fe2d2d76cc88b98070760aa89adb40e4515bab86",
+    "query_engine.py": "cf742f9879d302c79eaf94cbf41c85a9649721c7364a91d6262faf93aca88248"
+  }
+}
