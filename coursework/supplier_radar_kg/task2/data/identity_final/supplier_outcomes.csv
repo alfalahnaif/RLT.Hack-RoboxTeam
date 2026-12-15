@@ -1,0 +1,11 @@
+rank,inn,supplier_node_id,distinct_relevant_lot_count,legal_or_business_name,candidate_domains,verified_website,identity_evidence,evidence_urls,verification_method,outcome,unresolved_reason,review_decision,warning,conflicting_inn
+1,780519522471,05374052-ebc0-5724-aeaf-387f9933e321,2950,,,,UNRESOLVED,,,UNRESOLVED,NO_VERIFIED_OFFICIAL_WEBSITE,UNCHANGED,,
+2,780435345748,a60a4dda-6def-59c1-a1c0-8750a2949967,2901,ИП Ступеньков Михаил Владимирович,,,RESOLVED,,,UNRESOLVED,NO_VERIFIED_OFFICIAL_WEBSITE,UNCHANGED,,
+3,7811726371,6197119b-1822-575c-8ca0-c2ee3e75dcc8,2304,,,,UNRESOLVED,,,UNRESOLVED,NO_VERIFIED_OFFICIAL_WEBSITE,UNCHANGED,,
+4,7813645960,db89aef9-9440-58f4-b8cd-aebbf427d77c,2239,ООО «КОМПЬЮТЕРНЫЕ СИСТЕМЫ»,mks.ru,,CONFLICTING_OPERATOR_INN,https://mks.ru/ru/contacts,CONFLICTING_OPERATOR_INN,UNRESOLVED,CONFLICTING_OPERATOR_INN,REJECTED,,7735039737
+5,784301615206,a4fb2d57-f673-5540-989e-2ee27949155b,1690,ИП Ледовской Алексей Игоревич,,,RESOLVED,,,UNRESOLVED,NO_VERIFIED_OFFICIAL_WEBSITE,UNCHANGED,,
+6,7806603021,ce27623e-e136-5490-ba88-f683fa7e318f,1424,ООО «Комплайф»,complife.su,,RESOLVED,,,UNRESOLVED,NO_VERIFIED_OFFICIAL_WEBSITE,CANDIDATE,,
+7,7811756312,6b72174e-139d-5e49-ac48-334148b1d51b,1102,ООО «ПРО100СНАБ»,pro100snab.ru,https://pro100snab.ru/,VERIFIED_MULTI_SOURCE_IDENTITY,https://pro100snab.ru/ | https://pro100snab.ru/offerta/ | https://pro100snab.clients.site/ | https://saby.ru/profile/7811756312-781101001 | https://otc.ru/organization/all/1217800028445/,VERIFIED_MULTI_SOURCE_IDENTITY,VERIFIED_WEBSITE,,VERIFIED,,
+8,7802693360,5868871f-daba-512b-9461-06047a3e1de1,977,ООО «Карос»,caros.ru,,CONFLICTING_OPERATOR_INN,https://caros.ru/contacts/,CONFLICTING_OPERATOR_INN,UNRESOLVED,CONFLICTING_OPERATOR_INN,REJECTED,,9721161138
+9,7806301091,1efcf4ac-c05f-5be6-8bdd-dd3ce8af27fe,876,ООО «ОФИС-КОННЕКТ»,officeconnect.ru,https://officeconnect.ru/,EXACT_OPERATOR_INN,https://officeconnect.ru/,EXACT_OPERATOR_INN,VERIFIED_WEBSITE,,VERIFIED,,
+10,7804340539,3dfd4ad7-88c5-5df3-80de-64e9f4c448ce,802,ООО «ОФИСНЫЕ ТЕХНОЛОГИИ СПБ»,,,RESOLVED,,,UNRESOLVED,NO_VERIFIED_OFFICIAL_WEBSITE,UNCHANGED,,

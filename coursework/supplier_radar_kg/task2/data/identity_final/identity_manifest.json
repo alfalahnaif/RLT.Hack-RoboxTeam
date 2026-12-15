@@ -1,0 +1,73 @@
+{
+  "decisions": {
+    "7802693360": {
+      "method": "CONFLICTING_OPERATOR_INN",
+      "outcome": "UNRESOLVED",
+      "reason": "CONFLICTING_OPERATOR_INN",
+      "review": "REJECTED"
+    },
+    "7804340539": {
+      "method": "",
+      "outcome": "UNRESOLVED",
+      "reason": "NO_VERIFIED_OFFICIAL_WEBSITE",
+      "review": "UNCHANGED"
+    },
+    "780435345748": {
+      "method": "",
+      "outcome": "UNRESOLVED",
+      "reason": "NO_VERIFIED_OFFICIAL_WEBSITE",
+      "review": "UNCHANGED"
+    },
+    "780519522471": {
+      "method": "",
+      "outcome": "UNRESOLVED",
+      "reason": "NO_VERIFIED_OFFICIAL_WEBSITE",
+      "review": "UNCHANGED"
+    },
+    "7806301091": {
+      "method": "EXACT_OPERATOR_INN",
+      "outcome": "VERIFIED_WEBSITE",
+      "reason": "",
+      "review": "VERIFIED"
+    },
+    "7806603021": {
+      "method": "",
+      "outcome": "UNRESOLVED",
+      "reason": "NO_VERIFIED_OFFICIAL_WEBSITE",
+      "review": "CANDIDATE"
+    },
+    "7811726371": {
+      "method": "",
+      "outcome": "UNRESOLVED",
+      "reason": "NO_VERIFIED_OFFICIAL_WEBSITE",
+      "review": "UNCHANGED"
+    },
+    "7811756312": {
+      "method": "VERIFIED_MULTI_SOURCE_IDENTITY",
+      "outcome": "VERIFIED_WEBSITE",
+      "reason": "",
+      "review": "VERIFIED"
+    },
+    "7813645960": {
+      "method": "CONFLICTING_OPERATOR_INN",
+      "outcome": "UNRESOLVED",
+      "reason": "CONFLICTING_OPERATOR_INN",
+      "review": "REJECTED"
+    },
+    "784301615206": {
+      "method": "",
+      "outcome": "UNRESOLVED",
+      "reason": "NO_VERIFIED_OFFICIAL_WEBSITE",
+      "review": "UNCHANGED"
+    }
+  },
+  "gate": "identity_final",
+  "references": {
+    "gate4_manifest_sha256": "da2b1c299db6580d6a5590d8b58453bf5a44a12593405ccc1f8d787388c104aa",
+    "gate4b_api_calls": 124,
+    "gate4b_verified_official_websites": 1
+  },
+  "suppliers": 10,
+  "synthetic_results": false,
+  "verified_suppliers": 2
+}

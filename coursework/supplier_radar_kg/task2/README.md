@@ -68,3 +68,33 @@ A website is `VERIFIED` only when its visible text contains the exact frozen INN
 The committed `data/web/` files are the live run: 58 Brave queries and 52 page fetches. The API credential is read from the environment and is not stored. No candidate passed as an official company website. Public names were kept only when a retrieved page showed that name beside the exact INN and was not a multi-company list. Fixture tests use synthetic pages and are not this sample's evidence.
 
 Checksum-valid INNs are still not a registry lookup. Lot participation is not delivery. This gate stops before role or product extraction.
+
+## Gate 4B — identity-aware website recovery
+
+Gate 4B keeps the Gate 4 files in `data/web/` as the first experiment and writes a second run to `data/web_v2/`. It does not replace a supplier, change the frozen sample, or answer Q4 or Q5.
+
+The recovery has four stages. Stage A searches by the frozen INN and reads up to three distinct registry or directory pages. Stage B searches by a legal name only after that name was read from a fetched page, and those queries do not have to contain the INN. Stage C keeps an explicit website link only when it appears in the same passage as the exact INN. Stage D fetches each candidate page separately. A directory page is not an official website. KPP, a similar name, or a search snippet cannot verify one.
+
+A website is verified only when its own page publishes the frozen INN as the operator's identifier, when it publishes the OGRN already tied to that INN and the same legal name, or when a resolved registry passage names the domain and the website shows that same legal name. Conflicting operator identifiers stay unresolved. Review seeds in `config/discovery_v2.yaml` are fetched leads with channel `INDEPENDENT_REVIEW_SEED`. They are not accepted results.
+
+The Brave credential is `BRAVE_SEARCH_API_KEY`. It is not stored. If it is missing, a completed `data/web_v2/` collection is left unchanged.
+
+```sh
+python3 coursework/supplier_radar_kg/task2/build/07_recover_websites.py
+python3 coursework/supplier_radar_kg/task2/build/08_verify_recovered_identities.py
+python3 -m pytest -q coursework/supplier_radar_kg/task1/tests coursework/supplier_radar_kg/task2/tests
+```
+
+`07` is the only Gate 4B network stage. `08` repeats the judgement from `data/web_v2/snapshots/pages.jsonl` and does not open a connection. `comparison.json` keeps search hits, unique URLs, unique domains, and verified websites as separate counts.
+
+## Final identity review and Gate 5 corpus
+
+The review reads the frozen sample and the Gate 4B outcomes, then fetches only the URLs listed in `identity_review_lib.REVIEW_LEADS`. It does not run another web search and does not rewrite `data/web/` or `data/web_v2/`. A website is accepted only when the saved pages satisfy the check. For ООО «ПРО100СНАБ» that check is `VERIFIED_MULTI_SOURCE_IDENTITY`: Saby and OTC associate the frozen INN with the domain, the site policy names the operator, the Yandex-hosted page publishes the INN and OGRN, and the site and that page share a telephone number and a street. A different operator INN rejects the domain.
+
+```sh
+python3 coursework/supplier_radar_kg/task2/build/09_review_identities.py
+python3 coursework/supplier_radar_kg/task2/build/10_build_corpus.py
+python3 -m pytest -q coursework/supplier_radar_kg/task1/tests coursework/supplier_radar_kg/task2/tests
+```
+
+`10` collects pages only from websites the review accepted. Registry pages stay in the identity record and are not corpus evidence for Q4 or Q5. Passage text is the original Russian from one page. The annotation file leaves the human fields blank. The development and evaluation split can contain the same companies, so it is not a test of unseen suppliers.

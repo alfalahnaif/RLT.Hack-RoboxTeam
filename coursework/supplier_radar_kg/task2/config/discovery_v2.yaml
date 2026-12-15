@@ -1,0 +1,103 @@
+# Gate 4B website recovery. The Brave credential is read from the environment, never from this file.
+# review_seeds are unverified leads. They are fetched and judged; they are not accepted results.
+gate: "4b"
+category: "26.20"
+sample_size: 10
+frozen:
+  csv_sha256: "437722abb1fd271af1d2410dccaf9abc0c2af3610b631fa15f93f80bdb7d4d56"
+  manifest_sha256: "6f7cf1352209d34ab1aee8d221851e36b21a54e7beecfc21014ab384a6f6bdce"
+  graph_sha256: "34421f191566be599d1528769e434f3b583250cbed9265c23462a8862e9fe1e7"
+  graph_manifest_sha256: "8aa3b1ea87499ccd9ab014f0569269d0890cd6f54cc09aea66f2416f01737c83"
+  source_commit: "e408ff291918f9e8f02a6e9c50e7e65e48656177"
+  gate4_commit: "9d4e5beac94733c357393f721a5d9f4b6263e02d"
+brave:
+  env_var: BRAVE_SEARCH_API_KEY
+  count: 8
+  country: RU
+  search_lang: ru
+  timeout_seconds: 20
+  min_interval_seconds: 1.1
+  max_queries: 150
+queries:
+  identity:
+    - '"{inn}" ИНН'
+    - '"{inn}" организация'
+    - '"{inn}" реквизиты'
+    - '"{inn}" ЕГРЮЛ'
+    - '"{inn}" ЕГРИП'
+    - '"{inn}" официальный сайт'
+  name:
+    - '"{name}" официальный сайт'
+    - '"{name}" Санкт-Петербург'
+    - '"{name}" компьютерное оборудование'
+    - '"{name}" поставщик'
+    - '"{name}" каталог товаров'
+    - '"{name}" контакты'
+    - '"{name}" о компании'
+    - '"{name}" производитель'
+    - '"{name}" дистрибьютор'
+  name_limit: 8
+extra_hosts:
+  REGISTRY_MIRROR:
+    - egrul.org
+    - egrul.itsoft.ru
+    - check.tochka.com
+    - inndex.ru
+    - complan.pro
+  DIRECTORY:
+    - tender-race.ru
+    - torgeat.ru
+    - damia.ru
+    - injust.pro
+    - clients.site
+    - ua-region.com.ua
+    - orgs.biz
+    - promvest.info
+    - postavshhiki.ru
+    - zakupki360.ru
+    - restate.ru
+  PROCUREMENT_PORTAL:
+    - fek.ru
+    - lenreg.ru
+review_seeds:
+  - inn: "7806301091"
+    role: website_candidate
+    hint: "ООО «ОФИС-КОННЕКТ»"
+    urls:
+      - https://officeconnect.ru/
+      - https://officeconnect.ru/consent/
+      - https://officeconnect.ru/contacts/
+      - https://officeconnect.ru/about/
+  - inn: "7811756312"
+    role: website_candidate
+    hint: "ООО «ПРО100СНАБ»"
+    urls:
+      - https://pro100snab.ru/
+      - https://pro100snab.ru/offerta/
+      - https://pro100snab.clients.site/
+      - https://saby.ru/profile/7811756312-781101001
+  - inn: "7811726371"
+    role: identity_page
+    hint: "ООО «РЕМОБОРУДОВАНИЕ»"
+    urls:
+      - https://companies.rbc.ru/id/1197847084841-obschestvo-s-ogranichennoj-otvetstvennostyu-remoborudovanie/
+  - inn: "7802693360"
+    role: identity_page
+    hint: "ООО «КАРОС»"
+    urls:
+      - https://www.rusprofile.ru/id/11845918
+fetch:
+  timeout_seconds: 12
+  min_interval_seconds: 1.0
+  max_identity_pages: 3
+  max_candidate_domains: 4
+  max_pages_per_domain: 4
+  extra_paths:
+    - /contacts/
+    - /kontakty/
+    - /consent/
+    - /offerta/
+    - /about/
+    - /rekvizity/
+    - /requisites/
+    - /privacy/

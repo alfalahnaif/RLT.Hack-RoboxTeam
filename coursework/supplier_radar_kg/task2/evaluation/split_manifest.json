@@ -1,0 +1,720 @@
+{
+  "company_holdout": false,
+  "development": {
+    "domains": [
+      "officeconnect.ru",
+      "pro100snab.ru"
+    ],
+    "passages": 86,
+    "suppliers": [
+      "7806301091",
+      "7811756312"
+    ]
+  },
+  "evaluation": {
+    "domains": [
+      "officeconnect.ru",
+      "pro100snab.ru"
+    ],
+    "passages": 87,
+    "suppliers": [
+      "7806301091",
+      "7811756312"
+    ]
+  },
+  "note": "Both splits may contain the same suppliers. This is not evidence of generalization to unseen companies.",
+  "passages": [
+    {
+      "passage_id": "b1ddc68145658d61",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "f6663efb9d282ef3",
+      "split": "development"
+    },
+    {
+      "passage_id": "a0bc21289d9f8dbe",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "3aae7e1350946e53",
+      "split": "development"
+    },
+    {
+      "passage_id": "8ff640be845e0151",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "3882d211a9853e9f",
+      "split": "development"
+    },
+    {
+      "passage_id": "86ba4fb61ad99a72",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "1bace4df4585a9f4",
+      "split": "development"
+    },
+    {
+      "passage_id": "4fe553d30ebdfc0e",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "fc1161de77a11dfd",
+      "split": "development"
+    },
+    {
+      "passage_id": "19b7e04881f58ae8",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "659647189eb87064",
+      "split": "development"
+    },
+    {
+      "passage_id": "ab8b7aa1877fc702",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "1c41ac661855fbf2",
+      "split": "development"
+    },
+    {
+      "passage_id": "136b3802df80b574",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "b6f769b56716f4cd",
+      "split": "development"
+    },
+    {
+      "passage_id": "e826d5d43b1f955a",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "8ebfd0c9d4b01765",
+      "split": "development"
+    },
+    {
+      "passage_id": "77405022732acf78",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "7bc487c10a3027d1",
+      "split": "development"
+    },
+    {
+      "passage_id": "7117d993e40110bf",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "fe0a60235e8d6626",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "41ded5e0104ebee8",
+      "split": "development"
+    },
+    {
+      "passage_id": "3ba53ba5c65614ac",
+      "split": "development"
+    },
+    {
+      "passage_id": "f0c5bf62bdcd5e77",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "1548b78e995087c9",
+      "split": "development"
+    },
+    {
+      "passage_id": "fb9dc954282b7721",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "29f345b3a1b7b51d",
+      "split": "development"
+    },
+    {
+      "passage_id": "3fe3e14115c8ddbb",
+      "split": "development"
+    },
+    {
+      "passage_id": "a6e9360edfed1a92",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "e697ed9bb56a2878",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "e112fc9947697160",
+      "split": "development"
+    },
+    {
+      "passage_id": "48c200d6447c252d",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "e72fdfb9b400737d",
+      "split": "development"
+    },
+    {
+      "passage_id": "241a8330e395ae28",
+      "split": "development"
+    },
+    {
+      "passage_id": "ea5c15ccdea2663d",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "ca33dbdd8a967f1a",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "c98378fb48fbe9a5",
+      "split": "development"
+    },
+    {
+      "passage_id": "93c43a8c15425cf5",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "7016090f0f34b35f",
+      "split": "development"
+    },
+    {
+      "passage_id": "bd8de430e0909a7c",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "319cb0b61d71480c",
+      "split": "development"
+    },
+    {
+      "passage_id": "204b6c8797124a99",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "abeec45fbe3c3507",
+      "split": "development"
+    },
+    {
+      "passage_id": "d855d529abf3f2e6",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "85c71ca94789de7c",
+      "split": "development"
+    },
+    {
+      "passage_id": "c283947ddd53e1c4",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "947f05855e8e9a49",
+      "split": "development"
+    },
+    {
+      "passage_id": "9d05f3b82165b7f2",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "c0faa4f06a12de87",
+      "split": "development"
+    },
+    {
+      "passage_id": "77821a16246c7ae5",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "f4639d8699b3425d",
+      "split": "development"
+    },
+    {
+      "passage_id": "500dfe21b62a4e0a",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "9212298b3848a8b6",
+      "split": "development"
+    },
+    {
+      "passage_id": "4f35a7116d39d1f5",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "6747d58a3e21a773",
+      "split": "development"
+    },
+    {
+      "passage_id": "c25f5c159f15c053",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "451c0d62adba0af9",
+      "split": "development"
+    },
+    {
+      "passage_id": "aad7406969449b5d",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "83bca24f6a6f40c3",
+      "split": "development"
+    },
+    {
+      "passage_id": "2f9a20ad31555fcf",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "c78327675005f58e",
+      "split": "development"
+    },
+    {
+      "passage_id": "526bb425e5e35bc1",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "78663bf3caced9df",
+      "split": "development"
+    },
+    {
+      "passage_id": "302584be10202467",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "fba7191cb1d5e967",
+      "split": "development"
+    },
+    {
+      "passage_id": "929e6ba8b6eb239c",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "988eaffc9be29254",
+      "split": "development"
+    },
+    {
+      "passage_id": "0aa16867968f5778",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "56aa1657f8dc71e7",
+      "split": "development"
+    },
+    {
+      "passage_id": "e2babe1e7ebf38ee",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "f5a9274db0acfde7",
+      "split": "development"
+    },
+    {
+      "passage_id": "42d4c75bf0af925d",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "831c6a368da09cc7",
+      "split": "development"
+    },
+    {
+      "passage_id": "98bcac547b97b402",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "aa3ee0127a2b8079",
+      "split": "development"
+    },
+    {
+      "passage_id": "4506849f9b8f7647",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "b66b11a6d8034bbb",
+      "split": "development"
+    },
+    {
+      "passage_id": "73dc7c24862d138e",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "59a19a7f4ccc20c9",
+      "split": "development"
+    },
+    {
+      "passage_id": "17b36fd0cd922fb7",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "ebc3006d90f6adec",
+      "split": "development"
+    },
+    {
+      "passage_id": "b55f979528b69683",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "eeb6a9c24afe8293",
+      "split": "development"
+    },
+    {
+      "passage_id": "03e0d30c4bb2618f",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "9cdc18d32ad9e197",
+      "split": "development"
+    },
+    {
+      "passage_id": "9cf086fcc1d6f5bd",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "c97566dca984ff0e",
+      "split": "development"
+    },
+    {
+      "passage_id": "5810cdc185fcd1b9",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "c16525fd2484b49c",
+      "split": "development"
+    },
+    {
+      "passage_id": "ff8bdfd2ca2ae757",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "c5201a1fe037cf15",
+      "split": "development"
+    },
+    {
+      "passage_id": "3e74084cecf612cd",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "9f93c7fce0bd0c11",
+      "split": "development"
+    },
+    {
+      "passage_id": "b9d968ef9189bbf0",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "e002780af5c5e3d0",
+      "split": "development"
+    },
+    {
+      "passage_id": "5f653676221e7f2b",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "27ff19b8add2018d",
+      "split": "development"
+    },
+    {
+      "passage_id": "35cfb48974e4a270",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "5a7b346a933d6e63",
+      "split": "development"
+    },
+    {
+      "passage_id": "9d819addf3f0d793",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "5305c2bd30e2b389",
+      "split": "development"
+    },
+    {
+      "passage_id": "fbf1b339bf5e0690",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "8bb093bc5da61497",
+      "split": "development"
+    },
+    {
+      "passage_id": "698fbc2b3fdef96e",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "e2a181a48de09455",
+      "split": "development"
+    },
+    {
+      "passage_id": "9dcc7681a2409c94",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "7a12308ae784bfdb",
+      "split": "development"
+    },
+    {
+      "passage_id": "981a485053acc797",
+      "split": "development"
+    },
+    {
+      "passage_id": "77d1632b036dba81",
+      "split": "development"
+    },
+    {
+      "passage_id": "15c1485dd88511e2",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "53231376b40293ec",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "79cb38af3112dcca",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "78b19f41bc987da5",
+      "split": "development"
+    },
+    {
+      "passage_id": "d550b942aac654ee",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "0241cfaa609538b2",
+      "split": "development"
+    },
+    {
+      "passage_id": "a015f7104f700fc5",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "53e2873719c030e6",
+      "split": "development"
+    },
+    {
+      "passage_id": "85ef37fd15858167",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "1a705430139b365e",
+      "split": "development"
+    },
+    {
+      "passage_id": "a4f15fb1d25c7637",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "250df5c3cfc2d7f1",
+      "split": "development"
+    },
+    {
+      "passage_id": "3ec90088a3903a21",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "16e547e1c7254c28",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "d462a48a5d87338f",
+      "split": "development"
+    },
+    {
+      "passage_id": "08e28253ebb39bbc",
+      "split": "development"
+    },
+    {
+      "passage_id": "85d39ae32e9a1082",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "60adb906c468def8",
+      "split": "development"
+    },
+    {
+      "passage_id": "ec7eb918a2c5e45a",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "7a24d704fcf4e32d",
+      "split": "development"
+    },
+    {
+      "passage_id": "600bf2951fa6b9f6",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "2e72bfaf10fcfa0f",
+      "split": "development"
+    },
+    {
+      "passage_id": "d27d67ed2dca4b2d",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "d9e531482bcde0cd",
+      "split": "development"
+    },
+    {
+      "passage_id": "12c55cd79a1e9eda",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "265bd58b6aad01a8",
+      "split": "development"
+    },
+    {
+      "passage_id": "7be053704f8eb50f",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "0182de6bd9a787d4",
+      "split": "development"
+    },
+    {
+      "passage_id": "66eb6385fff9e188",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "fe08a667e9837123",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "48435203c6f6e2dc",
+      "split": "development"
+    },
+    {
+      "passage_id": "b1cc53178fc83039",
+      "split": "development"
+    },
+    {
+      "passage_id": "d61fa2ede65bf3ac",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "20c857bdf17cd882",
+      "split": "development"
+    },
+    {
+      "passage_id": "db08cf29c743c9f1",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "e80104cfc310fe2c",
+      "split": "development"
+    },
+    {
+      "passage_id": "84f198ab8738c442",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "f0f9714ad1fbd676",
+      "split": "development"
+    },
+    {
+      "passage_id": "9a8b5953f043d812",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "a5c75b8a9006137e",
+      "split": "development"
+    },
+    {
+      "passage_id": "078e276f82924877",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "c3bc5a9156811909",
+      "split": "development"
+    },
+    {
+      "passage_id": "e005b28017c22853",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "57dd48d837a4b0f5",
+      "split": "development"
+    },
+    {
+      "passage_id": "9ffad08f6eedef2b",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "d067c17c446d9cb2",
+      "split": "development"
+    },
+    {
+      "passage_id": "0f9704561bc7857e",
+      "split": "development"
+    },
+    {
+      "passage_id": "09e7c5965c69a980",
+      "split": "development"
+    },
+    {
+      "passage_id": "638c8fc086f0b33f",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "50d8e576397e7aca",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "35635a622278179a",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "68ad9f2ab8801b08",
+      "split": "development"
+    },
+    {
+      "passage_id": "6298008ac4d053b9",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "e7b513b31c441858",
+      "split": "development"
+    },
+    {
+      "passage_id": "38b1b7915c640e6b",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "546a81b532d86878",
+      "split": "development"
+    },
+    {
+      "passage_id": "e7b95d5eeb88159c",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "9724ff70f8fd5095",
+      "split": "development"
+    },
+    {
+      "passage_id": "10d96168a983274e",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "8e1dd99428aeac84",
+      "split": "development"
+    },
+    {
+      "passage_id": "aba68394665c68c0",
+      "split": "evaluation"
+    },
+    {
+      "passage_id": "4a6456a9134f651e",
+      "split": "development"
+    },
+    {
+      "passage_id": "d2c7aaa41c485fef",
+      "split": "evaluation"
+    }
+  ]
+}
