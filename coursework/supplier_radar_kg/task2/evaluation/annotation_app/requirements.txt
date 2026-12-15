@@ -1,0 +1,2 @@
+# Annotation workbench only. Extraction and Task 1 catalogue requirements stay unchanged.
+streamlit==1.67.0

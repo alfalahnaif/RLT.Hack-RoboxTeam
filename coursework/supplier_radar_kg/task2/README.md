@@ -160,3 +160,21 @@ python3 coursework/supplier_radar_kg/task2/build/18_validate_annotations.py
 python3 coursework/supplier_radar_kg/task2/build/19_score_evaluation.py
 python3 coursework/supplier_radar_kg/task2/build/20_analyze_results.py
 ```
+
+The blind annotation screen is separate from the Task 1 catalogue:
+
+```sh
+coursework/supplier_radar_kg/task2/.venv/bin/python -m streamlit run coursework/supplier_radar_kg/task2/evaluation/annotation_app/app.py --server.headless true --server.address 127.0.0.1 --server.port 8502 --browser.gatherUsageStats false
+```
+
+It writes drafts under `evaluation/annotation_workspace/`. It does not fill the 87 passages and it does not calculate scores.
+
+## Gate 9 — Task 2 interactive catalogue
+
+The separate [eight-chapter Task 2 catalogue](demo/README.md) presents saved discovery, verified identities, development NLP/E5 scores, bounded graph paths and the actual Q4/Q5 outcomes. It does not modify Task 1, rerun experiments, invoke a model or use a live external API. Held-out model evidence stays hidden until validated human gold is frozen. Pending evaluation is explicit.
+
+```sh
+coursework/supplier_radar_kg/task2/.venv/bin/python -m streamlit run coursework/supplier_radar_kg/task2/demo/app.py --server.address 127.0.0.1 --server.port 8503
+```
+
+Port 8503 keeps the existing annotation workbench on 8502 independent. See the [supervisor demonstration guide](demo/DEMONSTRATION_GUIDE.md) and [actual validation report](demo/VALIDATION.md). Changes are left uncommitted for the repository owner.

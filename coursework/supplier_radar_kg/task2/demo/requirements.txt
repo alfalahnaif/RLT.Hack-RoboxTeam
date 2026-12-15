@@ -1,0 +1,5 @@
+# Display saved evidence; no NLP model packages are required by the catalogue.
+streamlit==1.67.0
+pandas==2.3.3
+graphviz==0.21
+PyYAML==6.0.4

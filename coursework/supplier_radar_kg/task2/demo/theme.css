@@ -1,0 +1,35 @@
+
+:root {--ink:#182b49;--teal:#167d8d;--paper:#f8f7f2;}
+.stApp {background:var(--paper);color:var(--ink);}
+[data-testid="stMainBlockContainer"] {max-width:1260px;padding-top:5rem;padding-bottom:4rem;}
+[data-testid="stHeader"] {background:#f8f7f2;}
+[data-testid="stHeader"] button, [data-testid="stHeader"] [data-testid="stIconMaterial"] {color:#182b49!important;}
+[data-testid="stAlertContainer"] {background:#e8f0ef!important;border:1px solid #cbdedb;}
+[data-testid="stAlertContainer"] * {color:#182b49;}
+[data-testid="stMain"] [data-testid="stMarkdownContainer"],
+[data-testid="stMain"] [data-testid="stMetricLabel"],
+[data-testid="stMain"] [data-testid="stWidgetLabel"],
+[data-testid="stMain"] [data-testid="stExpander"] summary {color:#182b49!important;}
+[data-testid="stMain"] [data-testid="stCaptionContainer"] {color:#526778!important;}
+[data-testid="stSidebar"] {background:#182b49;}
+[data-testid="stSidebar"] * {color:#f8f7f2;}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {opacity:.7;}
+h1,h2,h3 {color:#182b49;letter-spacing:-.035em;}
+h1 {font-family:Georgia,serif!important;font-size:3.5rem!important;line-height:1.08!important;font-weight:400!important;}
+h2 {font-size:1.8rem!important;margin-top:.5rem!important;}
+p,li {line-height:1.65;}
+a {color:#167d8d;}
+.kicker {font-size:.73rem;letter-spacing:.18em;text-transform:uppercase;color:#167d8d;font-weight:700;margin-bottom:1.1rem;}
+.lede {font-size:1.17rem;line-height:1.7;max-width:760px;color:#4b6072;}
+.story {display:grid;grid-template-columns:1fr 35px 1fr 35px 1fr;gap:12px;align-items:center;margin:2rem 0;}
+.story div {padding:1.3rem;border-top:2px solid #167d8d;background:#fff;border-radius:0 0 8px 8px;min-height:130px;}
+.story span {font-size:1.5rem;color:#167d8d;text-align:center;}
+.story small {color:#6b7d8c;display:block;margin-top:.6rem;}
+[data-testid="stMetric"] {padding:1rem 0;border-top:1px solid #cdd7da;}
+[data-testid="stMetricValue"] {font-family:Georgia,serif;color:#182b49;}
+[data-testid="stExpander"] {background:#ffffff80;border-color:#dce2e3;}
+.stButton button,.stDownloadButton button {border-radius:6px;}
+.footnote {border-top:1px solid #dce2e3;padding-top:1rem;margin-top:2rem;color:#607486;font-size:.8rem;}
+@media(max-width:800px){h1{font-size:2.4rem!important;}.story{grid-template-columns:1fr;}.story span{display:none;}}
+@media(prefers-reduced-motion:no-preference){.stButton button{transition:background .15s ease;}}
+

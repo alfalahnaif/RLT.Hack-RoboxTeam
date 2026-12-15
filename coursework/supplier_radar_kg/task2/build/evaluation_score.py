@@ -5,10 +5,8 @@ from __future__ import annotations
 def prf(tp: int, fp: int, fn: int) -> dict:
     precision = tp / (tp + fp) if tp + fp else None
     recall = tp / (tp + fn) if tp + fn else None
-    if precision is None or recall is None or precision + recall == 0:
-        f1 = None
-    else:
-        f1 = 2 * precision * recall / (precision + recall)
+    denominator = 2 * tp + fp + fn
+    f1 = 2 * tp / denominator if denominator else None
     return {"tp": tp, "fp": fp, "fn": fn, "precision": precision, "recall": recall, "f1": f1,
             "predicted_positives": tp + fp, "reference_positives": tp + fn}
 
