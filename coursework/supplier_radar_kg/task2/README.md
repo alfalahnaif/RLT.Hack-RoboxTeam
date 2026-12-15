@@ -135,3 +135,17 @@ python3 -m pytest -q coursework/supplier_radar_kg/task1/tests coursework/supplie
 ```
 
 The first command writes the development comparison. `--holdout` writes locked predictions after the freeze file and does not change thresholds. `RUN_E5=1` runs the model smoke test.
+
+## Gate 7 — enriched graph and Q4–Q5
+
+Gate 7 does not rewrite the Task 1 CSVs. It adds `graph/` and `results/` beside them. Web facts are the frozen Method C decisions applied to every verified passage. Thresholds are not changed, and the Gate 6B held-out files are checked before and after the build.
+
+A shared role or product node can be used by more than one supplier. Each accepted fact has its own evidence claim and edge. An inferred OKPD2 link is a `MAPPED_TO` edge with fact state `INFERRED`. Ambiguous and unresolved candidates stay in `graph/unresolved_claims.jsonl`. Refill and service relations are not supply. A compatibility mention is not a sale.
+
+Q1–Q3 run on the Task 1 graph only. Q4 and Q5 run in Python. The Cypher files are saved and were not executed. Human review fields stay blank.
+
+```sh
+HF_HUB_OFFLINE=1 coursework/supplier_radar_kg/task2/.venv/bin/python coursework/supplier_radar_kg/task2/build/15_build_enriched_graph.py
+python3 coursework/supplier_radar_kg/task2/build/16_run_enriched_queries.py
+python3 -m pytest -q coursework/supplier_radar_kg/task1/tests coursework/supplier_radar_kg/task2/tests
+```

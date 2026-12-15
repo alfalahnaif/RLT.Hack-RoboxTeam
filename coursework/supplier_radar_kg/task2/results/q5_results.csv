@@ -1,0 +1,11 @@
+rank,supplier_node_id,inn,legal_or_business_name,historical_distinct_lot_count,historical_category_evidence,verified_website,company_role_evidence,role_labels,product_concepts,product_supply_evidence,product_service_evidence,product_mention_evidence,accepted_category_codes,ambiguous_category_count,outcome,review_status,identity_verification_method
+1,05374052-ebc0-5724-aeaf-387f9933e321,780519522471,,2950,true,,false,,,false,false,false,,0,UNRESOLVED_WEB_EVIDENCE,NOT_APPLICABLE,
+2,a60a4dda-6def-59c1-a1c0-8750a2949967,780435345748,ИП Ступеньков Михаил Владимирович,2901,true,,false,,,false,false,false,,0,UNRESOLVED_WEB_EVIDENCE,NOT_APPLICABLE,
+3,6197119b-1822-575c-8ca0-c2ee3e75dcc8,7811726371,,2304,true,,false,,,false,false,false,,0,UNRESOLVED_WEB_EVIDENCE,NOT_APPLICABLE,
+4,db89aef9-9440-58f4-b8cd-aebbf427d77c,7813645960,ООО «КОМПЬЮТЕРНЫЕ СИСТЕМЫ»,2239,true,,false,,,false,false,false,,0,UNRESOLVED_WEB_EVIDENCE,NOT_APPLICABLE,CONFLICTING_OPERATOR_INN
+5,a4fb2d57-f673-5540-989e-2ee27949155b,784301615206,ИП Ледовской Алексей Игоревич,1690,true,,false,,,false,false,false,,0,UNRESOLVED_WEB_EVIDENCE,NOT_APPLICABLE,
+6,ce27623e-e136-5490-ba88-f683fa7e318f,7806603021,ООО «Комплайф»,1424,true,,false,,,false,false,false,,0,UNRESOLVED_WEB_EVIDENCE,NOT_APPLICABLE,
+7,6b72174e-139d-5e49-ac48-334148b1d51b,7811756312,ООО «ПРО100СНАБ»,1102,true,https://pro100snab.ru/,true,GENERAL_SUPPLIER,картридж|компьютер|монитор|принтер,true,false,true,26.20.16.123,26,HISTORICAL_AND_BOTH,PENDING_HUMAN_REVIEW,VERIFIED_MULTI_SOURCE_IDENTITY
+8,5868871f-daba-512b-9461-06047a3e1de1,7802693360,ООО «Карос»,977,true,,false,,,false,false,false,,0,UNRESOLVED_WEB_EVIDENCE,NOT_APPLICABLE,CONFLICTING_OPERATOR_INN
+9,1efcf4ac-c05f-5be6-8bdd-dd3ce8af27fe,7806301091,ООО «ОФИС-КОННЕКТ»,876,true,https://officeconnect.ru/,true,GENERAL_SUPPLIER,картридж|компьютер|принтер|сервер,false,true,false,,32,HISTORICAL_AND_BOTH,PENDING_HUMAN_REVIEW,EXACT_OPERATOR_INN
+10,3dfd4ad7-88c5-5df3-80de-64e9f4c448ce,7804340539,ООО «ОФИСНЫЕ ТЕХНОЛОГИИ СПБ»,802,true,,false,,,false,false,false,,0,UNRESOLVED_WEB_EVIDENCE,NOT_APPLICABLE,

@@ -1,0 +1,2 @@
+edge_id,relationship_type,source_id,source_type,target_id,target_type,fact_id,supplier_node_id,inn,fact_state,relation,relation_state,passage_id,evidence_span,source_url,okpd2_code,category_reason,review_status
+366292114403eb84,MAPPED_TO,2c8d6834492e30b2,ProductConcept,okpd2:26.20.16.123,OKPD2Category,e3ee0b1501a769da,6b72174e-139d-5e49-ac48-334148b1d51b,7811756312,INFERRED,MENTIONS_PRODUCT,STATED,78b19f41bc987da5,принтеров,https://pro100snab.ru/catalog/ofisnaya_tekhnika/,26.20.16.123,E5_ATTRIBUTE_CANDIDATE,PENDING_HUMAN_REVIEW

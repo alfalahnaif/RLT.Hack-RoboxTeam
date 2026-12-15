@@ -1,0 +1,6 @@
+node_id,node_type,concept_label,normalized_label
+d793edcee024056a,ProductConcept,сервер,сервер
+05ff3df8a65dc4a6,ProductConcept,компьютер,компьютер
+f7789b3ac226b475,ProductConcept,картридж,картридж
+2c8d6834492e30b2,ProductConcept,принтер,принтер
+06b3b52741d633c9,ProductConcept,монитор,монитор

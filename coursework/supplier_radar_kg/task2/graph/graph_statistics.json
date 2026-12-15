@@ -1,0 +1,28 @@
+{
+  "accepted_category_links": 1,
+  "accepted_product_claims": 59,
+  "accepted_role_claims": 9,
+  "added_nodes": 139,
+  "added_relationships": 137,
+  "engine": "python",
+  "enriched_nodes": 79143,
+  "enriched_relationships": 178568,
+  "neo4j_executed": false,
+  "nodes_by_type": {
+    "EvidenceClaim": 68,
+    "ProductConcept": 5,
+    "SupplierRole": 1,
+    "TextPassage": 53,
+    "WebPage": 12
+  },
+  "passages_used": 173,
+  "relationships_by_type": {
+    "HAS_PRODUCT_EVIDENCE": 59,
+    "HAS_ROLE": 9,
+    "MAPPED_TO": 1,
+    "SUPPORTS": 68
+  },
+  "task1_nodes": 79004,
+  "task1_relationships": 178431,
+  "unresolved_or_ambiguous_records": 58
+}

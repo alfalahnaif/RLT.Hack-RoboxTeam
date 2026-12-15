@@ -1,0 +1,55 @@
+{
+  "corpus_manifest_sha256": "3b144427bd642570aafa7a1b0b84c99ffb9fb17d4ff5dd8247c4aff0c1368e0f",
+  "held_out_unchanged": true,
+  "identity_manifest_sha256": "007c3fd19de71e14f476a2bcf6ece7a4b05c671c4675a88b2cde801c8db2b598",
+  "method": "gate6b-method-c",
+  "method_freeze_sha256": "91b08c26345c8774f5c891606d2ea380a210edaf51eec9768aac82f7f058e13d",
+  "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "outputs": {
+    "evidence_claims.jsonl": "e0c3e74d531fff85bdc612e0801dc6e9f2d406010f1362df48c0992b6ae37c67",
+    "graph_statistics.json": "b025ed1b6b5f350013908deeed63b10cb9b417340997c1a64d4542b2032dd11e",
+    "method_c_claims.jsonl": "0c3b75c2f5fe022e6ed0c5ca1a44d3d0e8f582a102281e607778e757d47ac9ad",
+    "method_c_links.jsonl": "9b994c38f272e0f9e10ca2c90897ffcf074992c5f619ec458f04072ab207225d",
+    "nodes_product_concepts.csv": "5baf7fb28884132047f95dca2815cf87b149797b1a6ab49b3249485b396823e7",
+    "nodes_supplier_roles.csv": "84ad302a1cf3ba271c2f485389efc95ed3372ce0ea3a2c9f89d5e45d03de972f",
+    "nodes_text_passages.csv": "a4066037e285e630139f89d4e8febaad21b6a0d0aef6378a6f90c098f22ae818",
+    "nodes_web_pages.csv": "fcf6e07b9e91d7107d4232f2f511d806f79b25a8d4f94c95d3d0f35113d2cf5f",
+    "relationships_has_product_evidence.csv": "48cd27d24c1990766bab9329273a1498ae4e3fa6340a83a4826f718118561878",
+    "relationships_has_role.csv": "99d4fcbeb42dc1aeca0ad8bdf3c53212f6666a8bc2767ba9d553c95273759a70",
+    "relationships_mapped_to.csv": "d7d696c6070c712794a43ea60417ee64f8fd3bae3fc05ddd00bcef7621cf43d5",
+    "relationships_supports.csv": "2aab741e0b554f4037b5ced72e6fd4f38c00a0969d65a34c758081d8b0725dbd",
+    "unresolved_claims.jsonl": "5864b77165cac344fef3b2010e56fdf2634f09b303bc6aceddc57ea0a8b8895e"
+  },
+  "schema_version": "task2-graph-1",
+  "statistics": {
+    "accepted_category_links": 1,
+    "accepted_product_claims": 59,
+    "accepted_role_claims": 9,
+    "added_nodes": 139,
+    "added_relationships": 137,
+    "engine": "python",
+    "enriched_nodes": 79143,
+    "enriched_relationships": 178568,
+    "neo4j_executed": false,
+    "nodes_by_type": {
+      "EvidenceClaim": 68,
+      "ProductConcept": 5,
+      "SupplierRole": 1,
+      "TextPassage": 53,
+      "WebPage": 12
+    },
+    "passages_used": 173,
+    "relationships_by_type": {
+      "HAS_PRODUCT_EVIDENCE": 59,
+      "HAS_ROLE": 9,
+      "MAPPED_TO": 1,
+      "SUPPORTS": 68
+    },
+    "task1_nodes": 79004,
+    "task1_relationships": 178431,
+    "unresolved_or_ambiguous_records": 58
+  },
+  "task1_graph_content_sha256": "34421f191566be599d1528769e434f3b583250cbed9265c23462a8862e9fe1e7",
+  "task1_graph_manifest_sha256": "8aa3b1ea87499ccd9ab014f0569269d0890cd6f54cc09aea66f2416f01737c83",
+  "top10_sha256": "437722abb1fd271af1d2410dccaf9abc0c2af3610b631fa15f93f80bdb7d4d56"
+}
