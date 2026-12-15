@@ -1,0 +1,33 @@
+# Gate 4 website discovery. The Brave credential is read from the environment, never from this file.
+gate: 4
+category: "26.20"
+sample_size: 10
+frozen:
+  csv_sha256: "437722abb1fd271af1d2410dccaf9abc0c2af3610b631fa15f93f80bdb7d4d56"
+  manifest_sha256: "6f7cf1352209d34ab1aee8d221851e36b21a54e7beecfc21014ab384a6f6bdce"
+  graph_sha256: "34421f191566be599d1528769e434f3b583250cbed9265c23462a8862e9fe1e7"
+  graph_manifest_sha256: "8aa3b1ea87499ccd9ab014f0569269d0890cd6f54cc09aea66f2416f01737c83"
+  source_commit: "e408ff291918f9e8f02a6e9c50e7e65e48656177"
+brave:
+  env_var: BRAVE_SEARCH_API_KEY
+  count: 8
+  country: RU
+  search_lang: ru
+  timeout_seconds: 20
+  min_interval_seconds: 1.1
+  max_queries: 60
+queries:
+  inn:
+    - '"{inn}" официальный сайт'
+    - '"{inn}" реквизиты'
+    - '"{inn}" поставщик компьютерного оборудования'
+    - '"{inn}" контакты'
+  name:
+    - '"{name}" "{inn}" официальный сайт'
+    - '"{name}" "{inn}" реквизиты'
+fetch:
+  timeout_seconds: 12
+  min_interval_seconds: 1.0
+  max_official_candidates_per_supplier: 4
+  max_registry_pages_per_supplier: 1
+  extra_pages: 3

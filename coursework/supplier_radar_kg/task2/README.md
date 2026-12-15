@@ -47,4 +47,24 @@ The manifest records the source graph hash, Gate 1 and Task 1 commits, the categ
 
 Lot participation does not prove that a supplier delivered every item. AIS_GZ and EM do not provide complete participant coverage. This sample is an evidence-volume freeze for the next gate, not a quality or suitability ranking.
 
-Gate 3 stops here. Do not start website discovery until this Top 10 sample has been reviewed.
+Gate 3 stops at this frozen sample. Gate 4 reads it and does not recalculate it.
+
+## Gate 4 — website discovery and identity resolution
+
+Gate 4 asks whether each frozen supplier has a public website that belongs to the same legal entity or individual entrepreneur. It does not answer Q4 or Q5, classify supplier roles, or add graph relationships.
+
+The search client is the existing `BraveSearchApi` parser and endpoint. Host classes come from `classify_host`. Visible INN checks reuse `_self_identified`. Page retrieval reuses `HttpFetcher`, including its timeout, one bounded retry, and robots policy. The credential is `BRAVE_SEARCH_API_KEY` in the environment. It is not stored in the repository.
+
+```sh
+python3 coursework/supplier_radar_kg/task2/build/05_discover_websites.py
+python3 coursework/supplier_radar_kg/task2/build/06_verify_identities.py
+python3 -m pytest -q coursework/supplier_radar_kg/task1/tests coursework/supplier_radar_kg/task2/tests
+```
+
+`05` is the only network stage. If the Brave credential is absent, it writes a blocker, zero search hits, and ten `UNRESOLVED` supplier rows. It does not invent sites or page text. `06` repeats the identity judgement from the cached hits and `snapshots/pages.jsonl` and does not open a connection.
+
+A website is `VERIFIED` only when its visible text contains the exact frozen INN, or when it shows the same normalized public name together with an OGRN or KPP already read beside that INN on a fetched page. A matching name alone stays `CANDIDATE`. Registry, directory, marketplace, and procurement hosts are not official websites. Supplier outcomes are `VERIFIED_WEBSITE` or `UNRESOLVED`. All ten suppliers remain in the output.
+
+The committed `data/web/` files record the blocked live run: the credential was not available, so no supplier website was verified. Fixture tests use synthetic pages and are not evidence about these ten suppliers.
+
+Checksum-valid INNs are still not a registry lookup. Lot participation is not delivery. This gate stops before role or product extraction.

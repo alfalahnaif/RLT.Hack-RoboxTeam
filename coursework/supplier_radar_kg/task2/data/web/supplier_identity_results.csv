@@ -1,0 +1,11 @@
+rank,supplier_node_id,inn,entity_type,legal_or_business_name,name_source_url,candidate_websites,verified_website,evidence_passage,evidence_url,verification_method,outcome,unresolved_reason
+1,05374052-ebc0-5724-aeaf-387f9933e321,780519522471,individual_entrepreneur,,,,,,,,UNRESOLVED,LIVE_DISCOVERY_BLOCKED_NO_API_KEY
+2,a60a4dda-6def-59c1-a1c0-8750a2949967,780435345748,individual_entrepreneur,,,,,,,,UNRESOLVED,LIVE_DISCOVERY_BLOCKED_NO_API_KEY
+3,6197119b-1822-575c-8ca0-c2ee3e75dcc8,7811726371,legal_entity,,,,,,,,UNRESOLVED,LIVE_DISCOVERY_BLOCKED_NO_API_KEY
+4,db89aef9-9440-58f4-b8cd-aebbf427d77c,7813645960,legal_entity,,,,,,,,UNRESOLVED,LIVE_DISCOVERY_BLOCKED_NO_API_KEY
+5,a4fb2d57-f673-5540-989e-2ee27949155b,784301615206,individual_entrepreneur,,,,,,,,UNRESOLVED,LIVE_DISCOVERY_BLOCKED_NO_API_KEY
+6,ce27623e-e136-5490-ba88-f683fa7e318f,7806603021,legal_entity,,,,,,,,UNRESOLVED,LIVE_DISCOVERY_BLOCKED_NO_API_KEY
+7,6b72174e-139d-5e49-ac48-334148b1d51b,7811756312,legal_entity,,,,,,,,UNRESOLVED,LIVE_DISCOVERY_BLOCKED_NO_API_KEY
+8,5868871f-daba-512b-9461-06047a3e1de1,7802693360,legal_entity,,,,,,,,UNRESOLVED,LIVE_DISCOVERY_BLOCKED_NO_API_KEY
+9,1efcf4ac-c05f-5be6-8bdd-dd3ce8af27fe,7806301091,legal_entity,,,,,,,,UNRESOLVED,LIVE_DISCOVERY_BLOCKED_NO_API_KEY
+10,3dfd4ad7-88c5-5df3-80de-64e9f4c448ce,7804340539,legal_entity,,,,,,,,UNRESOLVED,LIVE_DISCOVERY_BLOCKED_NO_API_KEY

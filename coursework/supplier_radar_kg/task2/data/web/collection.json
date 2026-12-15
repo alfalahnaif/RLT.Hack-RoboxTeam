@@ -1,0 +1,7 @@
+{
+  "api_calls": 0,
+  "blocked": true,
+  "blocker": "BRAVE_SEARCH_API_KEY is not set. Live search and page retrieval were not run.",
+  "errors": [],
+  "http_fetches": 0
+}
