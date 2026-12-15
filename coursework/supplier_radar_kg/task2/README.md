@@ -65,6 +65,6 @@ python3 -m pytest -q coursework/supplier_radar_kg/task1/tests coursework/supplie
 
 A website is `VERIFIED` only when its visible text contains the exact frozen INN, or when it shows the same normalized public name together with an OGRN or KPP already read beside that INN on a fetched page. A matching name alone stays `CANDIDATE`. Registry, directory, marketplace, and procurement hosts are not official websites. Supplier outcomes are `VERIFIED_WEBSITE` or `UNRESOLVED`. All ten suppliers remain in the output.
 
-The committed `data/web/` files record the blocked live run: the credential was not available, so no supplier website was verified. Fixture tests use synthetic pages and are not evidence about these ten suppliers.
+The committed `data/web/` files are the live run: 58 Brave queries and 52 page fetches. The API credential is read from the environment and is not stored. No candidate passed as an official company website. Public names were kept only when a retrieved page showed that name beside the exact INN and was not a multi-company list. Fixture tests use synthetic pages and are not this sample's evidence.
 
 Checksum-valid INNs are still not a registry lookup. Lot participation is not delivery. This gate stops before role or product extraction.

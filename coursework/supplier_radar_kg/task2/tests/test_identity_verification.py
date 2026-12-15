@@ -107,17 +107,36 @@ def test_cached_judgement_is_deterministic_and_rejections_do_not_assign_a_websit
     assert "UNRESOLVED" in text
 
 
-def test_committed_gate4_records_are_the_blocked_run_not_fabricated_evidence():
+def test_directory_page_is_not_an_official_website_and_neighbor_names_are_not_used():
+    directory = gate4.judge_page(INN, f"ЛЕДОВСКОЙ АЛЕКСЕЙ ИГОРЕВИЧ ИНН {INN} Поставщик", host_class="DIRECTORY")
+    assert directory["verification_status"] == "REJECTED"
+    assert directory["reason"] == "NOT_AN_OFFICIAL_WEBSITE:DIRECTORY"
+    assert directory["legal_or_business_name"] == "ИП Ледовской Алексей Игоревич"
+    mixed = f'ООО «ЧУЖАЯ» ИНН {OTHER} ООО «КФО365» ИНН 7707083894 ООО «НУЖНАЯ» ИНН {INN}'
+    assert gate4.extract_legal_name(mixed, INN) is None
+    closest = f'ООО «ЧУЖАЯ» далеко. ООО «НУЖНАЯ» ИНН {INN}'
+    assert "НУЖНАЯ" in gate4.extract_legal_name(closest, INN)
+
+
+def test_committed_discovery_matches_cached_judgement_and_hides_credentials():
     config = gate4.load_config()
     rows = gate4.load_frozen_suppliers(config)
-    expected = gate4.render_blocked(rows, config)
     web = gate4.WEB
-    for name in ("supplier_identity_results.csv", "candidate_websites.csv", "search_results.jsonl",
-                 "identity_evidence.jsonl", "discovery_manifest.json", "collection.json"):
-        assert (web / name).read_bytes() == expected[name]
-    manifest = __import__("json").loads(expected["discovery_manifest.json"])
-    assert manifest["api_calls"] == 0
-    assert manifest["live_discovery"] == "blocked"
-    assert manifest["unresolved_suppliers"] == 10
+    collection = __import__("json").loads((web / "collection.json").read_text(encoding="utf-8"))
+    hits = [__import__("json").loads(line) for line in (web / "search_results.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    pages = [__import__("json").loads(line) for line in (web / "snapshots" / "pages.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    rendered = gate4.render_judgement(rows, hits, pages, collection, config)
+    for name in ("supplier_identity_results.csv", "candidate_websites.csv", "discovery_manifest.json", "identity_evidence.jsonl"):
+        assert (web / name).read_bytes() == rendered[name]
+    manifest = __import__("json").loads(rendered["discovery_manifest.json"])
+    assert manifest["live_discovery"] == "completed"
+    assert manifest["api_calls"] == 58
+    assert manifest["suppliers_investigated"] == 10
     assert manifest["verified_official_websites"] == 0
-    assert manifest["reproducibility"]["synthetic_results"] is False
+    assert manifest["synthetic_results"] is False
+    blob = b"".join((web / name).read_bytes() for name in ("search_results.jsonl", "supplier_identity_results.csv", "discovery_manifest.json", "collection.json"))
+    assert b"bsk_live" not in blob and b"X-Subscription-Token" not in blob
+    identity = list(__import__("csv").DictReader((web / "supplier_identity_results.csv").open(encoding="utf-8")))
+    assert [row["inn"] for row in identity] == [row["inn"] for row in rows]
+    assert all(row["outcome"] == "UNRESOLVED" for row in identity)
+    assert all("tender-race.ru" not in row["verified_website"] for row in identity)

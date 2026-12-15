@@ -48,6 +48,8 @@ _QUOTED_NAME = re.compile(
     r"индивидуальный предприниматель|ооо|ао|пао|зао|оао|ип)\s+[\"«]([^\"»]{2,160})[\"»]", re.I)
 _IP_NAME = re.compile(
     r"(?:индивидуальный предприниматель|ип)\s+([А-ЯЁ][а-яё-]{2,}(?:\s+[А-ЯЁ][а-яё-]{2,}){1,2})", re.I)
+_CAPS_NAME = re.compile(r"([А-ЯЁ]{3,}(?:\s+[А-ЯЁ]{3,}){1,2})")
+_EXTRA_HOSTS: dict[str, tuple[str, ...]] = {}
 
 
 class DiscoveryError(ValueError):
@@ -125,29 +127,58 @@ def name_on_page(name: str, text: str) -> bool:
     return re.search(rf"(?<![\w-]){re.escape(core)}(?![\w])", plain) is not None
 
 
+def configure_hosts(config) -> None:
+    """Add Gate 4 host classes without changing the production classifier."""
+    global _EXTRA_HOSTS
+    _EXTRA_HOSTS = {key: tuple(value) for key, value in (config.get("extra_hosts") or {}).items()}
+
+
 def exact_inn_in_text(text: str, inn: str) -> bool:
     found, warned_only = _self_identified(inn, [text or ""])
     return found and not warned_only
 
 
+def _clean_name(name: str) -> str:
+    name = _WS.sub(" ", name).strip(" ,.-")
+    if not name or "@" in name or re.search(r"\d{6,}", name) or len(name) > 200:
+        return ""
+    return name
+
+
 def extract_legal_name(text: str, inn: str) -> str | None:
-    """Public business name adjacent to an exact INN. Phones, mailboxes and home addresses are not returned."""
+    """Public business name nearest an exact INN. A neighboring company's name is not used."""
     if not text or not exact_inn_in_text(text, inn):
         return None
+    best = ""
+    best_distance = 10**9
     for match in re.finditer(rf"(?<!\d){re.escape(inn)}(?!\d)", text):
-        window = text[max(0, match.start() - 400):match.end() + 80]
+        start, end = max(0, match.start() - 180), min(len(text), match.end() + 80)
+        window = text[start:end]
         if _WARNING.search(window):
             continue
-        quoted = _QUOTED_NAME.search(window)
-        if quoted:
-            name = f"{quoted.group(1)} «{quoted.group(2).strip()}»"
-        else:
-            person = _IP_NAME.search(window)
-            name = f"ИП {person.group(1)}" if person else ""
-        name = _WS.sub(" ", name).strip()
-        if name and "@" not in name and not re.search(r"\d{6,}", name):
-            return name[:200]
-    return None
+        nearby = set(re.findall(r"(?<!\d)(?:\d{10}|\d{12})(?!\d)", window)) - {inn}
+        if len(nearby) >= 2:
+            continue
+        options = []
+        for found in _QUOTED_NAME.finditer(window):
+            options.append((abs(start + found.start() - match.start()), f"{found.group(1)} «{found.group(2).strip()}»", found.start(), found.end()))
+        for found in _IP_NAME.finditer(window):
+            options.append((abs(start + found.start() - match.start()), f"ИП {found.group(1)}", found.start(), found.end()))
+        if not options:
+            for found in _CAPS_NAME.finditer(window):
+                words = found.group(1).split()
+                if not words[-1].endswith(("ОВИЧ", "ЕВИЧ", "ЬИЧ", "ОВНА", "ЕВНА", "ИЧНА")):
+                    continue
+                options.append((abs(start + found.start() - match.start()), f"ИП {found.group(1).title()}", found.start(), found.end()))
+        for distance, name, rel_start, rel_end in options:
+            name_at, number_at = start + rel_start, match.start()
+            between = text[min(name_at + (rel_end - rel_start), number_at):max(name_at, number_at)]
+            if re.search(r"(?<!\d)\d{10,12}(?!\d)", between):
+                continue
+            cleaned = _clean_name(name)
+            if cleaned and distance < best_distance:
+                best, best_distance = cleaned, distance
+    return best or None
 
 
 def passage_around(text: str, inn: str, limit: int = 280) -> str:
@@ -173,6 +204,9 @@ def _host_class(url: str) -> str:
     host = (urlsplit(url).hostname or "").lower()
     if host.startswith("www."):
         host = host[4:]
+    for cls, hosts in _EXTRA_HOSTS.items():
+        if any(host == item or host.endswith("." + item) for item in hosts):
+            return cls
     return classify_host(host) or ""
 
 
@@ -181,6 +215,9 @@ def judge_page(inn: str, text: str, *, host_class: str = "", http_status=None, e
     """Candidate state from visible page text. Snippets and names alone cannot verify a website."""
     text = text or ""
     if snippet_only:
+        if host_class:
+            return {"verification_status": "REJECTED", "identity_method": "", "reason": f"NOT_AN_OFFICIAL_WEBSITE:{host_class}",
+                    "evidence_passage": "", "legal_or_business_name": ""}
         status = "CANDIDATE" if exact_inn_in_text(text, inn) or not _INN_LABEL.search(text) else "REJECTED"
         reason = "SNIPPET_WITHOUT_PAGE_EVIDENCE" if status == "CANDIDATE" else "SNIPPET_CONFLICTING_INN"
         if _INN_LABEL.search(text) and not exact_inn_in_text(text, inn):
@@ -378,6 +415,7 @@ def _stamp(page: dict, when: str) -> dict:
 
 def collect(config, suppliers, env, fetcher, clock) -> tuple[list[dict], list[dict], dict]:
     """Live Brave collection. Returns immediately, with no hits, when the credential is absent."""
+    configure_hosts(config)
     secret = env.get(config["brave"]["env_var"]) or ""
     if not secret:
         return [], [], blocked_collection()
@@ -392,6 +430,7 @@ def collect(config, suppliers, env, fetcher, clock) -> tuple[list[dict], list[di
                 errors.append("QUERY_BUDGET_EXHAUSTED")
             return []
         calls += 1
+        print(f"search {calls} inn={supplier['inn']} query={query}", file=sys.stderr, flush=True)
         try:
             payload = fetcher.request_json(brave_url(query, config),
                                             {"Accept": "application/json", "X-Subscription-Token": secret})
@@ -432,6 +471,7 @@ def collect(config, suppliers, env, fetcher, clock) -> tuple[list[dict], list[di
 def _fetch_site(fetcher, url, secret, when, extra: int) -> tuple[dict, int]:
     """Result page plus a bounded set of same-host requisites, contact and about links."""
     from urllib.parse import urljoin
+    print(f"fetch {url}", file=sys.stderr, flush=True)
     page = _stamp(fetch_page(fetcher, url, secret), when)
     html = page.pop("html", "")
     used = 1
@@ -544,6 +584,7 @@ def judge_records(suppliers, hits, pages) -> tuple[list[dict], list[dict], list[
 
 
 def render_judgement(suppliers, hits, pages, collection, config) -> dict[str, bytes]:
+    configure_hosts(config)
     if collection.get("blocked"):
         return render_blocked(suppliers, config)
     candidates, identity_rows, evidence = judge_records(suppliers, hits, pages)

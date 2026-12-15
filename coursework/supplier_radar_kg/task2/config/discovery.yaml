@@ -25,6 +25,21 @@ queries:
   name:
     - '"{name}" "{inn}" официальный сайт'
     - '"{name}" "{inn}" реквизиты'
+# Hosts outside the production classifier that this sample showed are not company sites.
+extra_hosts:
+  REGISTRY_MIRROR:
+    - egrul.org
+    - egrul.itsoft.ru
+    - check.tochka.com
+    - inndex.ru
+    - complan.pro
+  DIRECTORY:
+    - tender-race.ru
+    - torgeat.ru
+    - damia.ru
+    - injust.pro
+  PROCUREMENT_PORTAL:
+    - fek.ru
 fetch:
   timeout_seconds: 12
   min_interval_seconds: 1.0

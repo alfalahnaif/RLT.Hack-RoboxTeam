@@ -1,40 +1,23 @@
 {
   "ambiguous_candidates": 0,
-  "api_calls": 0,
-  "blocker": "BRAVE_SEARCH_API_KEY is not set. Live search and page retrieval were not run.",
+  "api_calls": 58,
+  "blocker": "",
   "candidate_websites_discovered": 0,
   "category": "26.20",
+  "collection_errors": [],
   "frozen_csv_sha256": "437722abb1fd271af1d2410dccaf9abc0c2af3610b631fa15f93f80bdb7d4d56",
   "frozen_manifest_sha256": "6f7cf1352209d34ab1aee8d221851e36b21a54e7beecfc21014ab384a6f6bdce",
   "gate": 4,
-  "http_fetches": 0,
-  "known_limitations": [
-    "No official website can be verified until live Brave search and page retrieval have run.",
-    "Checksum-valid INNs in the frozen sample are not by themselves business-identity verification.",
-    "Registry and directory pages cannot become the verified company website.",
-    "Q4 and Q5 are not answered in this gate."
-  ],
-  "live_discovery": "blocked",
-  "rejected_candidates": 0,
-  "reproducibility": {
-    "credentials": "BRAVE_SEARCH_API_KEY is read from the environment and is not written to outputs.",
-    "network_collection": "not run",
-    "offline_judgement": "Deterministic given cached search hits and page snapshots.",
-    "synthetic_results": false
-  },
-  "reused_components": [
-    "app.enrichment.discovery.BraveSearchApi.parse",
-    "app.enrichment.discovery.classify_host",
-    "app.enrichment.providers.HttpFetcher",
-    "app.enrichment.providers._self_identified",
-    "app.shared.normalize.normalize_inn"
-  ],
-  "search_result_count": 0,
+  "http_fetches": 52,
+  "live_discovery": "completed",
+  "rejected_candidates": 269,
+  "search_result_count": 294,
   "source_commit": "e408ff291918f9e8f02a6e9c50e7e65e48656177",
   "source_graph_manifest_sha256": "8aa3b1ea87499ccd9ab014f0569269d0890cd6f54cc09aea66f2416f01737c83",
   "source_graph_sha256": "34421f191566be599d1528769e434f3b583250cbed9265c23462a8862e9fe1e7",
   "suppliers_investigated": 10,
+  "synthetic_results": false,
   "unresolved_suppliers": 10,
   "verified_official_websites": 0,
-  "verified_supplier_identities": 0
+  "verified_supplier_identities": 7
 }
